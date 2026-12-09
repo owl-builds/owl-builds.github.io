@@ -3,26 +3,47 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Портфолио Артёма Ефименко: практическая автоматизация на Python, десктопные и веб-утилиты, AI-пайплайны и медиа-инструменты.">
-  <title>Артём Ефименко | Автоматизация, Python-утилиты и AI-пайплайны</title>
+  <meta name="description" content="Портфолио owl-builds (Артём Ефименко): прикладная автоматизация на Python, FastAPI-сервисы, XML/CommerceML конвертеры и AI-пайплайны.">
+  <title>owl-builds · Артём Ефименко | Автоматизация, Python и AI-пайплайны</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="ambient-orb orb-cyan"></div>
+    <div class="ambient-orb orb-emerald"></div>
+    <div class="ambient-orb orb-indigo"></div>
+  </div>
+
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="На главную">
-        <span class="brand-badge" aria-hidden="true">AE</span>
+        <span class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 9L13 13H23L28 9L27 21C27 26.2 22.8 30 18 30C13.2 30 9 26.2 9 21L8 9Z"></path>
+            <circle cx="13.8" cy="18.2" r="2.6" stroke="#38bdf8"></circle>
+            <circle cx="22.2" cy="18.2" r="2.6" stroke="#10b981"></circle>
+            <circle cx="13.8" cy="18.2" r="0.8" fill="#38bdf8" stroke="none"></circle>
+            <circle cx="22.2" cy="18.2" r="0.8" fill="#10b981" stroke="none"></circle>
+            <path d="M16.4 22.4L18 24.8L19.6 22.4Z" fill="currentColor" stroke="none"></path>
+          </svg>
+        </span>
         <span class="brand-text">
-          <strong>Артём Ефименко</strong>
-          <small>Automation &amp; AI Systems</small>
+          <strong>owl-builds</strong>
+          <small>Artem Efimenko</small>
         </span>
       </a>
 
       <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="6" x2="20" y2="6"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="18" x2="20" y2="18"></line>
         </svg>
       </button>
 
@@ -30,7 +51,13 @@
         <a href="#projects">Проекты</a>
         <a href="#stack">Стек</a>
         <a href="#process">Подход</a>
-        <a href="#contacts" class="nav-cta">Контакты</a>
+        <a href="#contacts">Контакты</a>
+        <a href="https://github.com/owl-builds" target="_blank" rel="noopener noreferrer" class="nav-cta">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.25 10.25 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"></path>
+          </svg>
+          GitHub
+        </a>
       </nav>
     </div>
   </header>
@@ -41,82 +68,109 @@
         <div class="hero-copy">
           <div class="status-pill">
             <span class="dot" aria-hidden="true"></span>
-            Открыт к удалённой работе (МСК+2 / UTC+5)
+            Открыт к удалённой работе · UTC+5 (МСК+2)
           </div>
-          <h1>Автоматизация рутины, прикладные Python-утилиты и AI-пайплайны</h1>
+          <h1>
+            Автоматизация рутины,
+            <span class="text-gradient">прикладные Python-сервисы</span>
+            и AI-пайплайны
+          </h1>
           <p class="hero-lead">
-            Почти 3 года практики в ИТ-поддержке, системном администрировании и сопровождении корпоративных систем. Проектирую архитектуру, собираю, тестирую и внедряю рабочие инструменты на Python с использованием ИИ-стека, парсеры таблиц, веб-интерфейсы на FastAPI и локальные медиа-конвейеры.
+            Около 3 лет практики в ИТ-инфраструктуре и сопровождении корпоративных систем. Проектирую, собираю и довожу до стабильной работы веб-шлюзы на FastAPI, конвертеры XML/CommerceML, десктопные утилиты и локальные медиа-конвейеры.
           </p>
 
           <div class="hero-tags" aria-label="Ключевые направления">
-            <span class="chip">Python + FastAPI</span>
-            <span class="chip">LLM / RAG / Whisper</span>
-            <span class="chip">FFmpeg / AI-видео</span>
-            <span class="chip">XML / YML / Excel QA</span>
-            <span class="chip">Windows / Alt Linux / AD</span>
+            <span class="chip">Python · FastAPI</span>
+            <span class="chip">LLM · Pydantic v2</span>
+            <span class="chip">XML · CommerceML</span>
+            <span class="chip">FFmpeg · Whisper</span>
+            <span class="chip">Windows · Alt Linux</span>
           </div>
 
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#projects">Смотреть 8 кейсов</a>
-            <a class="btn btn-secondary" href="#contacts">Связаться</a>
+            <a class="btn btn-primary" href="#projects">Смотреть 8 проектов</a>
+            <a class="btn btn-secondary" href="https://github.com/owl-builds" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.25 10.25 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"></path>
+              </svg>
+              GitHub
+            </a>
+            <a class="btn btn-ghost" href="#contacts">Связаться</a>
+          </div>
+
+          <div class="metrics-strip">
+            <div class="metric-card">
+              <strong data-count="3" data-prefix="~" data-suffix=" года">~3 года</strong>
+              <span>практики в ИТ и сопровождении (НОДКПНД)</span>
+            </div>
+            <div class="metric-card">
+              <strong data-count="8">8</strong>
+              <span>прикладных проектов и сервисов</span>
+            </div>
+            <div class="metric-card">
+              <strong data-count="66">66</strong>
+              <span>модулей в пайплайне ContentForge</span>
+            </div>
+            <div class="metric-card">
+              <strong data-count="0">0</strong>
+              <span>ошибок валидации Avito и Kaspi XML</span>
+            </div>
           </div>
         </div>
 
-        <aside class="hero-panel" aria-label="Факты и схема работы">
-          <div class="panel-header">
-            <span class="mono-label">SYSTEM_SNAPSHOT // 2026</span>
-            <span class="panel-badge">Verified Builds</span>
-          </div>
-
-          <div class="metrics-grid">
-            <div class="metric-card">
-              <strong>~3 года</strong>
-              <span>практики в ИТ и сопровождении систем (НОДКПНД)</span>
+        <aside class="hero-monitor spotlight-card" aria-label="Монитор пайплайнов и архитектура">
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="terminal-title">owl-builds@local: ~/pipelines</span>
+              <span class="live-pill">
+                <span class="live-dot" aria-hidden="true"></span>
+                LIVE
+              </span>
             </div>
-            <div class="metric-card">
-              <strong>8 кейсов</strong>
-              <span>веб-сервисы, десктоп-утилиты и конвертеры данных</span>
-            </div>
-            <div class="metric-card">
-              <strong>66 модулей</strong>
-              <span>в крупнейшем пайплайне ContentForge (9 таблиц SQLite)</span>
-            </div>
-            <div class="metric-card">
-              <strong>0 ошибок</strong>
-              <span>в финальных фидах Avito XML v3 и Kaspi.kz XML</span>
+            <div class="terminal-body" id="hero-terminal" aria-live="polite">
+              <div class="terminal-lines" id="terminal-output">
+                <div class="t-line"><span class="t-prompt">$</span> <span class="t-cmd">feed-forge --stress 5000 --format both</span></div>
+                <div class="t-line"><span class="t-ok">OK</span> <span class="t-muted">7.7s · 20.18 MB · 3 100 Avito / 3 550 Kaspi (0 err)</span></div>
+              </div>
+              <span class="terminal-cursor" aria-hidden="true"></span>
             </div>
           </div>
 
-          <div class="mini-arch" aria-label="Базовая схема пайплайна">
-            <svg viewBox="0 0 420 118" class="arch-svg" role="img" aria-label="Схема: Входные данные -> Обработка и LLM -> Контроль качества -> Готовый результат">
-              <defs>
-                <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"></path>
-                </marker>
-              </defs>
-              <rect x="6" y="20" width="90" height="68" rx="8" fill="#0f172a" stroke="#243247"></rect>
-              <text x="51" y="48" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">Источники</text>
-              <text x="51" y="66" text-anchor="middle" fill="#94a3b8" font-size="9">XLSX, RSS, API</text>
+          <div class="hero-flow" aria-label="Сквозная архитектура пайплайна">
+            <div class="flow-caption">
+              <span>PIPELINE_TOPOLOGY</span>
+              <span class="flow-status">Deterministic + Fallbacks</span>
+            </div>
+            <svg viewBox="0 0 440 104" class="arch-svg" role="img" aria-label="Схема: Вход (XLSX, PDF, RSS) -> Ядро (FastAPI, LLM) -> QA Gate (Pydantic, lxml) -> Выход (XML, 1C, MP4)">
+              <rect x="4" y="16" width="92" height="62" rx="10" fill="#0d121d" stroke="#243044"></rect>
+              <text x="50" y="42" text-anchor="middle" fill="#e6edf7" font-size="11" font-weight="600">Вход</text>
+              <text x="50" y="59" text-anchor="middle" fill="#8b9bb4" font-size="9">XLSX, PDF, RSS</text>
 
-              <line x1="96" y1="54" x2="116" y2="54" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrow)"></line>
+              <line x1="96" y1="47" x2="122" y2="47" stroke="#233046" stroke-width="1.8"></line>
+              <line x1="96" y1="47" x2="122" y2="47" stroke="#38bdf8" stroke-width="2" class="flow-pulse"></line>
 
-              <rect x="120" y="20" width="92" height="68" rx="8" fill="#0f172a" stroke="#243247"></rect>
-              <text x="166" y="48" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">Ядро Python</text>
-              <text x="166" y="66" text-anchor="middle" fill="#94a3b8" font-size="9">Парсинг, LLM</text>
+              <rect x="122" y="16" width="94" height="62" rx="10" fill="#0d121d" stroke="#243044"></rect>
+              <text x="169" y="42" text-anchor="middle" fill="#e6edf7" font-size="11" font-weight="600">Ядро</text>
+              <text x="169" y="59" text-anchor="middle" fill="#8b9bb4" font-size="9">FastAPI, LLM</text>
 
-              <line x1="212" y1="54" x2="232" y2="54" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrow)"></line>
+              <line x1="216" y1="47" x2="242" y2="47" stroke="#233046" stroke-width="1.8"></line>
+              <line x1="216" y1="47" x2="242" y2="47" stroke="#10b981" stroke-width="2" class="flow-pulse flow-pulse-d1"></line>
 
-              <rect x="236" y="20" width="84" height="68" rx="8" fill="#0f172a" stroke="#10b981"></rect>
-              <text x="278" y="48" text-anchor="middle" fill="#10b981" font-size="11" font-weight="600">QA Gate</text>
-              <text x="278" y="66" text-anchor="middle" fill="#94a3b8" font-size="9">Валидация</text>
+              <rect x="242" y="16" width="92" height="62" rx="10" fill="#0d121d" stroke="#10b981" stroke-opacity="0.7"></rect>
+              <text x="288" y="42" text-anchor="middle" fill="#34d399" font-size="11" font-weight="600">QA Gate</text>
+              <text x="288" y="59" text-anchor="middle" fill="#8b9bb4" font-size="9">Pydantic, lxml</text>
 
-              <line x1="320" y1="54" x2="340" y2="54" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrow)"></line>
+              <line x1="334" y1="47" x2="360" y2="47" stroke="#233046" stroke-width="1.8"></line>
+              <line x1="334" y1="47" x2="360" y2="47" stroke="#818cf8" stroke-width="2" class="flow-pulse flow-pulse-d2"></line>
 
-              <rect x="344" y="20" width="70" height="68" rx="8" fill="#0f172a" stroke="#38bdf8"></rect>
-              <text x="379" y="48" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="600">Выход</text>
-              <text x="379" y="66" text-anchor="middle" fill="#94a3b8" font-size="9">XML, MP4, UI</text>
+              <rect x="360" y="16" width="76" height="62" rx="10" fill="#0d121d" stroke="#38bdf8" stroke-opacity="0.7"></rect>
+              <text x="398" y="42" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="600">Выход</text>
+              <text x="398" y="59" text-anchor="middle" fill="#8b9bb4" font-size="9">XML, 1C, MP4</text>
 
-              <text x="210" y="108" text-anchor="middle" fill="#64748b" font-size="9.5">Локальный контроль, фолбэки квот и повторяемый результат</text>
+              <text x="220" y="96" text-anchor="middle" fill="#64748b" font-size="9">Локальный контроль схем, резервные провайдеры и повторяемый результат</text>
             </svg>
           </div>
         </aside>
@@ -125,17 +179,17 @@
 
     <section id="projects" class="section">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <div>
-            <span class="eyebrow">Реализованные проекты</span>
-            <h2>Кейсы из практики</h2>
+            <span class="eyebrow">Bento Showcase</span>
+            <h2>Реализованные проекты</h2>
           </div>
           <p class="section-sub">
-            Фильтруйте по направлению и открывайте карточку любого проекта, чтобы посмотреть архитектуру, стек и подтверждённые цифры прогонов.
+            Четыре флагманских сервиса в верхней группе и четыре прикладные утилиты ниже. Фильтруйте по стеку или открывайте карточку с архитектурой.
           </p>
         </div>
 
-        <div class="filter-bar" role="toolbar" aria-label="Фильтр проектов">
+        <div class="filter-bar reveal" role="toolbar" aria-label="Фильтр проектов">
           <button class="filter-btn is-active" type="button" data-filter="all">
             Все <span class="count" id="count-all">8</span>
           </button>
@@ -151,143 +205,175 @@
         </div>
 
         <div class="projects-grid" id="projects-grid">
-          <article class="project-card" data-id="contentforge" data-categories="ai-video automation python">
+          <!-- 4 главных проекта -->
+          <article class="project-card project-card--featured spotlight-card reveal" data-id="invoice_1c_bridge" data-categories="automation python ai-video">
             <div class="card-top">
-              <span class="badge badge-live">Продакшен-конвейер</span>
-              <span class="mono-dim">66 файлов</span>
+              <div class="card-badges">
+                <span class="badge badge-featured">Flagship</span>
+                <span class="badge badge-ready">Open Source</span>
+              </div>
+              <span class="mono-dim">18 pytest</span>
+            </div>
+            <h3>invoice_1c_bridge</h3>
+            <p class="card-summary">
+              Шлюз разбора хаотичных B2B-заявок и счетов (Excel, CSV, PDF, письма) через LLM и Pydantic v2 в валидный XML CommerceML 2.08 для 1С с уведомлениями в Telegram.
+            </p>
+            <div class="card-widget widget-code" aria-hidden="true">
+              <div class="widget-head">
+                <span>commerceml_2.08.xml</span>
+                <span class="status-ok">Pydantic v2 OK · 18/18 PASS</span>
+              </div>
+              <pre><code>&lt;Документ&gt;&lt;ИНН&gt;7707083893&lt;/ИНН&gt;
+  &lt;Сумма&gt;210000.00&lt;/Сумма&gt;&lt;Статус&gt;VALID&lt;/Статус&gt;&lt;/Документ&gt;</code></pre>
+            </div>
+            <ul class="card-metrics">
+              <li>Контроль ИНН/БИН и арифметики строк, экспорт 1С XML + аудит SQLite</li>
+              <li>OpenAI-compatible LLM с оффлайн-фолбэком и Docker Compose</li>
+            </ul>
+            <div class="card-tags">
+              <span>FastAPI</span><span>Pydantic v2</span><span>LLM</span><span>CommerceML</span><span>Docker</span>
+            </div>
+            <div class="card-footer">
+              <button class="card-btn" type="button" data-open-modal="invoice_1c_bridge">Детали</button>
+              <a class="repo-btn" href="https://github.com/owl-builds/invoice-1c-bridge" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.25 10.25 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"></path>
+                </svg>
+                GitHub
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card project-card--featured spotlight-card reveal" data-id="feedforge" data-categories="automation python">
+            <div class="card-top">
+              <div class="card-badges">
+                <span class="badge badge-featured">Flagship</span>
+                <span class="badge badge-ready">Open Source</span>
+              </div>
+              <span class="mono-dim">19 pytest</span>
+            </div>
+            <h3>FeedForge v2: Avito и Kaspi XML</h3>
+            <p class="card-summary">
+              Очистка грязных прайсов поставщиков (XLSX / CSV) и генерация валидных фидов Avito XML v3 и Kaspi XML на FastAPI + lxml с проверкой фото и интерактивным QA-отчётом.
+            </p>
+            <div class="card-widget widget-bench" aria-hidden="true">
+              <div class="widget-head">
+                <span>stress_5k.xlsx -> 7.7s · 20.18 MB</span>
+                <span class="status-ok">0 XML errors</span>
+              </div>
+              <div class="bench-bars">
+                <div class="bench-row">
+                  <span>Avito v3</span>
+                  <div class="bench-track"><div class="bench-fill" style="width: 82%"></div></div>
+                  <span class="bench-val">3 100</span>
+                </div>
+                <div class="bench-row">
+                  <span>Kaspi</span>
+                  <div class="bench-track"><div class="bench-fill bench-fill-green" style="width: 94%"></div></div>
+                  <span class="bench-val">3 550</span>
+                </div>
+              </div>
+            </div>
+            <ul class="card-metrics">
+              <li>Стресс-тест 5 000 строк: 7.7 с, пиковая память 20.18 МБ tracemalloc</li>
+              <li>FastAPI веб-UI (bundle.zip), CLI-режим и 19 автотестов pytest</li>
+            </ul>
+            <div class="card-tags">
+              <span>Python</span><span>FastAPI</span><span>lxml</span><span>openpyxl</span><span>pytest</span>
+            </div>
+            <div class="card-footer">
+              <button class="card-btn" type="button" data-open-modal="feedforge">Детали</button>
+              <a class="repo-btn" href="https://github.com/owl-builds/feed-forge" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.25 10.25 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"></path>
+                </svg>
+                GitHub
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card project-card--featured spotlight-card reveal" data-id="contentforge" data-categories="ai-video automation python">
+            <div class="card-top">
+              <div class="card-badges">
+                <span class="badge badge-featured">Flagship</span>
+                <span class="badge badge-live">Продакшен-конвейер</span>
+              </div>
+              <span class="mono-dim">66 модулей</span>
             </div>
             <h3>ContentForge</h3>
             <p class="card-summary">
               Локальный контент-завод для поиска игровых инфоповодов, генерации сценариев без клише, озвучки, подбора 4K-сцен и сборки 9:16 роликов с Quality Gate.
             </p>
-            <div class="card-diagram" aria-hidden="true">
-              <svg viewBox="0 0 320 56" width="100%" height="56">
-                <rect x="2" y="10" width="66" height="34" rx="6" fill="#0f172a" stroke="#243247"></rect>
-                <text x="35" y="31" text-anchor="middle" fill="#cbd5e1" font-size="10">RSS/Reddit</text>
-                <path d="M68 27 L84 27" stroke="#38bdf8" stroke-width="1.5"></path>
-                <rect x="84" y="10" width="68" height="34" rx="6" fill="#0f172a" stroke="#243247"></rect>
-                <text x="118" y="31" text-anchor="middle" fill="#cbd5e1" font-size="10">LLM + TTS</text>
-                <path d="M152 27 L168 27" stroke="#38bdf8" stroke-width="1.5"></path>
-                <rect x="168" y="10" width="74" height="34" rx="6" fill="#0f172a" stroke="#243247"></rect>
-                <text x="205" y="31" text-anchor="middle" fill="#cbd5e1" font-size="10">4K + FFmpeg</text>
-                <path d="M242 27 L258 27" stroke="#10b981" stroke-width="1.5"></path>
-                <rect x="258" y="10" width="60" height="34" rx="6" fill="#0f172a" stroke="#10b981"></rect>
-                <text x="288" y="31" text-anchor="middle" fill="#10b981" font-size="10">QA PASS</text>
-              </svg>
+            <div class="card-widget widget-pipeline" aria-hidden="true">
+              <div class="widget-head">
+                <span>Render #103 · 29.7s · 1080x1920</span>
+                <span class="status-ok">QA GATE PASS</span>
+              </div>
+              <div class="pipe-steps">
+                <span class="pipe-node done">Radar</span>
+                <span class="pipe-sep">-></span>
+                <span class="pipe-node done">LLM + TTS</span>
+                <span class="pipe-sep">-></span>
+                <span class="pipe-node done">66/66 ASS</span>
+                <span class="pipe-sep">-></span>
+                <span class="pipe-node active">MP4 OK</span>
+              </div>
             </div>
             <ul class="card-metrics">
               <li>SQLite WAL (9 таблиц) + FastAPI/HTMX + Telegram-пульт</li>
-              <li>Сквозной прогон Render #103: 66/66 слов ASS, 0 повторов сцен</li>
+              <li>Боевой прогон #103: 66/66 слов ASS, 0 повторов сцен</li>
             </ul>
             <div class="card-tags">
               <span>FastAPI</span><span>FFmpeg</span><span>Whisper</span><span>Lumean/Gemini</span>
             </div>
-            <button class="card-btn" type="button" data-open-modal="contentforge">Детали и архитектура</button>
+            <div class="card-footer">
+              <button class="card-btn" type="button" data-open-modal="contentforge">Детали</button>
+              <span class="repo-badge-private">Private repo / Демо по запросу</span>
+            </div>
           </article>
 
-          <article class="project-card" data-id="tourscout" data-categories="ai-video python automation">
+          <article class="project-card project-card--featured spotlight-card reveal" data-id="tourscout" data-categories="ai-video python automation">
             <div class="card-top">
-              <span class="badge badge-ready">Готовый веб-сервис</span>
+              <div class="card-badges">
+                <span class="badge badge-featured">Flagship</span>
+                <span class="badge badge-ready">Open Source</span>
+              </div>
               <span class="mono-dim">18 файлов</span>
             </div>
             <h3>TourScout v2</h3>
             <p class="card-summary">
               Умный подбор отелей и категорий номеров по сложным требованиям с 3-уровневым фолбэком поиска и LLM, фактчекингом и живым стримингом карточек.
             </p>
-            <div class="card-diagram" aria-hidden="true">
-              <svg viewBox="0 0 320 56" width="100%" height="56">
-                <rect x="2" y="10" width="72" height="34" rx="6" fill="#0f172a" stroke="#243247"></rect>
-                <text x="38" y="31" text-anchor="middle" fill="#cbd5e1" font-size="10">Текст/Голос</text>
-                <path d="M74 27 L90 27" stroke="#38bdf8" stroke-width="1.5"></path>
-                <rect x="90" y="10" width="76" height="34" rx="6" fill="#0f172a" stroke="#243247"></rect>
-                <text x="128" y="31" text-anchor="middle" fill="#cbd5e1" font-size="10">Serper/DDG</text>
-                <path d="M166 27 L182 27" stroke="#38bdf8" stroke-width="1.5"></path>
-                <rect x="182" y="10" width="72" height="34" rx="6" fill="#0f172a" stroke="#243247"></rect>
-                <text x="218" y="31" text-anchor="middle" fill="#cbd5e1" font-size="10">Semaphore(4)</text>
-                <path d="M254 27 L270 27" stroke="#38bdf8" stroke-width="1.5"></path>
-                <rect x="270" y="10" width="48" height="34" rx="6" fill="#0f172a" stroke="#38bdf8"></rect>
-                <text x="294" y="31" text-anchor="middle" fill="#38bdf8" font-size="10">SSE UI</text>
-              </svg>
+            <div class="card-widget widget-stream" aria-hidden="true">
+              <div class="widget-head">
+                <span>Serper -> Tavily -> DDG</span>
+                <span class="status-cyan">SSE Stream</span>
+              </div>
+              <div class="stream-line">
+                <span class="t-ok">event: card</span>
+                <span>{"match": 94, "whisper": "ok", "checks": 4}</span>
+              </div>
             </div>
             <ul class="card-metrics">
-              <li>Поиск: Serper -> Tavily -> DuckDuckGo; LLM: Gemini -> AnyModel -> Groq</li>
-              <li>Голосовой ввод Groq Whisper + кэш, учёт квот и мультивалюта</li>
+              <li>Каскады: Gemini -> AnyModel -> Groq + Semaphore(4) фактчекинг</li>
+              <li>Голосовой ввод Groq Whisper, кэш, учёт квот и мультивалюта</li>
             </ul>
             <div class="card-tags">
               <span>FastAPI</span><span>SSE</span><span>Pydantic</span><span>Groq Whisper</span>
             </div>
-            <button class="card-btn" type="button" data-open-modal="tourscout">Детали и архитектура</button>
+            <div class="card-footer">
+              <button class="card-btn" type="button" data-open-modal="tourscout">Детали</button>
+              <a class="repo-btn" href="https://github.com/owl-builds/tourscout-v2" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.25 10.25 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"></path>
+                </svg>
+                GitHub
+              </a>
+            </div>
           </article>
 
-          <article class="project-card" data-id="feedforge" data-categories="automation python">
-            <div class="card-top">
-              <span class="badge badge-ready">v2.0 Web + CLI</span>
-              <span class="mono-dim">5 000 строк / 7.7 с</span>
-            </div>
-            <h3>FeedForge v2: Avito и Kaspi XML</h3>
-            <p class="card-summary">
-              Конвертация грязных прайсов поставщиков (XLSX / CSV) в валидные фиды Avito XML v3 и Kaspi XML на FastAPI + lxml с проверкой фото и интерактивным QA-отчётом.
-            </p>
-            <div class="card-diagram" aria-hidden="true">
-              <svg viewBox="0 0 320 56" width="100%" height="56">
-                <rect x="2" y="10" width="72" height="34" rx="6" fill="#0f172a" stroke="#243247"></rect>
-                <text x="38" y="31" text-anchor="middle" fill="#cbd5e1" font-size="10">XLSX / CSV</text>
-                <path d="M74 27 L90 27" stroke="#38bdf8" stroke-width="1.5"></path>
-                <rect x="90" y="10" width="74" height="34" rx="6" fill="#0f172a" stroke="#243247"></rect>
-                <text x="127" y="31" text-anchor="middle" fill="#cbd5e1" font-size="10">Clean + lxml</text>
-                <path d="M164 27 L180 27" stroke="#38bdf8" stroke-width="1.5"></path>
-                <rect x="180" y="10" width="70" height="34" rx="6" fill="#0f172a" stroke="#10b981"></rect>
-                <text x="215" y="31" text-anchor="middle" fill="#10b981" font-size="10">XML v3/Kaspi</text>
-                <path d="M250 27 L266 27" stroke="#10b981" stroke-width="1.5"></path>
-                <rect x="266" y="10" width="52" height="34" rx="6" fill="#0f172a" stroke="#38bdf8"></rect>
-                <text x="292" y="31" text-anchor="middle" fill="#38bdf8" font-size="10">QA HTML</text>
-              </svg>
-            </div>
-            <ul class="card-metrics">
-              <li>Стресс-тест 5 000 строк: 7.7 с, 20 МБ RAM (3 100 Avito / 3 550 Kaspi, 0 ошибок)</li>
-              <li>FastAPI веб-интерфейс (bundle.zip), CLI-режим и 19 автотестов pytest</li>
-            </ul>
-            <div class="card-tags">
-              <span>Python</span><span>FastAPI</span><span>lxml</span><span>openpyxl</span><span>pytest</span>
-            </div>
-            <button class="card-btn" type="button" data-open-modal="feedforge">Детали и архитектура</button>
-          </article>
-
-          <article class="project-card" data-id="invoice_1c_bridge" data-categories="automation python ai-video">
-            <div class="card-top">
-              <span class="badge badge-ready">Готовый веб-сервис</span>
-              <span class="mono-dim">18 тестов pytest</span>
-            </div>
-            <h3>invoice_1c_bridge</h3>
-            <p class="card-summary">
-              Шлюз разбора хаотичных B2B-заявок и счетов (Excel, CSV, PDF, письма) через LLM и Pydantic v2 в валидный XML CommerceML 2.08 для 1С с уведомлениями в Telegram.
-            </p>
-            <div class="card-diagram" aria-hidden="true">
-              <svg viewBox="0 0 320 56" width="100%" height="56">
-                <rect x="2" y="10" width="74" height="34" rx="6" fill="#0f172a" stroke="#243247"></rect>
-                <text x="39" y="31" text-anchor="middle" fill="#cbd5e1" font-size="10">XLSX/PDF/CSV</text>
-                <path d="M76 27 L92 27" stroke="#38bdf8" stroke-width="1.5"></path>
-                <rect x="92" y="10" width="72" height="34" rx="6" fill="#0f172a" stroke="#243247"></rect>
-                <text x="128" y="31" text-anchor="middle" fill="#cbd5e1" font-size="10">LLM / Mock</text>
-                <path d="M164 27 L180 27" stroke="#38bdf8" stroke-width="1.5"></path>
-                <rect x="180" y="10" width="70" height="34" rx="6" fill="#0f172a" stroke="#10b981"></rect>
-                <text x="215" y="31" text-anchor="middle" fill="#10b981" font-size="10">Pydantic v2</text>
-                <path d="M250 27 L266 27" stroke="#10b981" stroke-width="1.5"></path>
-                <rect x="266" y="10" width="52" height="34" rx="6" fill="#0f172a" stroke="#38bdf8"></rect>
-                <text x="292" y="31" text-anchor="middle" fill="#38bdf8" font-size="10">1C XML/TG</text>
-              </svg>
-            </div>
-            <ul class="card-metrics">
-              <li>Валидация ИНН/БИН и арифметики строк, экспорт CommerceML 2.08 + аудит SQLite</li>
-              <li>OpenAI-compatible LLM с оффлайн-фолбэком, Docker и 18 автотестов pytest</li>
-            </ul>
-            <div class="card-tags">
-              <span>FastAPI</span><span>Pydantic v2</span><span>LLM</span><span>CommerceML</span><span>Telegram</span>
-            </div>
-            <button class="card-btn" type="button" data-open-modal="invoice_1c_bridge">Детали и архитектура</button>
-          </article>
-
-          <article class="project-card" data-id="netfix" data-categories="python automation">
+          <!-- 4 компактных проекта -->
+          <article class="project-card project-card--compact spotlight-card reveal" data-id="netfix" data-categories="python automation">
             <div class="card-top">
               <span class="badge badge-ready">Windows GUI .exe</span>
               <span class="mono-dim">35 файлов</span>
@@ -296,66 +382,52 @@
             <p class="card-summary">
               Десктопный клиент сетевой диагностики и подбора стратегий обхода DPI на базе winws.exe и WinDivert с защитой от ложного «ОК» и контролем VPN.
             </p>
-            <div class="card-diagram" aria-hidden="true">
-              <svg viewBox="0 0 320 56" width="100%" height="56">
-                <rect x="2" y="10" width="76" height="34" rx="6" fill="#0f172a" stroke="#243247"></rect>
-                <text x="40" y="31" text-anchor="middle" fill="#cbd5e1" font-size="10">VPN Check</text>
-                <path d="M78 27 L94 27" stroke="#38bdf8" stroke-width="1.5"></path>
-                <rect x="94" y="10" width="76" height="34" rx="6" fill="#0f172a" stroke="#243247"></rect>
-                <text x="132" y="31" text-anchor="middle" fill="#cbd5e1" font-size="10">HTTP + STUN</text>
-                <path d="M170 27 L186 27" stroke="#38bdf8" stroke-width="1.5"></path>
-                <rect x="186" y="10" width="66" height="34" rx="6" fill="#0f172a" stroke="#243247"></rect>
-                <text x="219" y="31" text-anchor="middle" fill="#cbd5e1" font-size="10">21 L1-L4</text>
-                <path d="M252 27 L268 27" stroke="#10b981" stroke-width="1.5"></path>
-                <rect x="268" y="10" width="50" height="34" rx="6" fill="#0f172a" stroke="#10b981"></rect>
-                <text x="293" y="31" text-anchor="middle" fill="#10b981" font-size="10">winws</text>
-              </svg>
+            <div class="card-widget widget-diag" aria-hidden="true">
+              <span class="diag-chip ok">VPN: clean</span>
+              <span class="diag-chip ok">HTTP 200</span>
+              <span class="diag-chip cyan">STUN 42ms</span>
+              <span class="diag-chip">21 presets --new</span>
             </div>
             <ul class="card-metrics">
               <li>Реальный UDP STUN-пинг Discord + замер 15 серверов AWS R6S</li>
-              <li>21 стратегия + гибрид --new, системный трей, автозапуск UAC</li>
+              <li>21 стратегия, системный трей, Mutex и автозапуск через UAC</li>
             </ul>
             <div class="card-tags">
               <span>CustomTkinter</span><span>WinDivert</span><span>UDP STUN</span><span>PyInstaller</span>
             </div>
-            <button class="card-btn" type="button" data-open-modal="netfix">Детали и архитектура</button>
+            <div class="card-footer">
+              <button class="card-btn" type="button" data-open-modal="netfix">Детали</button>
+              <span class="repo-badge-private">Private repo / Демо по запросу</span>
+            </div>
           </article>
 
-          <article class="project-card" data-id="medauto" data-categories="automation python">
+          <article class="project-card project-card--compact spotlight-card reveal" data-id="medauto" data-categories="automation python">
             <div class="card-top">
               <span class="badge badge-ready">Внедрено в работу</span>
               <span class="mono-dim">2 утилиты</span>
             </div>
             <h3>calls_parser и AutomatorMIS</h3>
             <p class="card-summary">
-              Прикладные инструменты автоматизации для медучреждения: разбор выгрузок АТС Ростелеком и конструктор браузерных макросов Selenium + Excel для МИС.
+              Прикладные инструменты для медучреждения: разбор выгрузок АТС Ростелеком и конструктор браузерных макросов Selenium + Excel для МИС.
             </p>
-            <div class="card-diagram" aria-hidden="true">
-              <svg viewBox="0 0 320 56" width="100%" height="56">
-                <rect x="2" y="10" width="76" height="34" rx="6" fill="#0f172a" stroke="#243247"></rect>
-                <text x="40" y="31" text-anchor="middle" fill="#cbd5e1" font-size="10">АТС / XLSX</text>
-                <path d="M78 27 L94 27" stroke="#38bdf8" stroke-width="1.5"></path>
-                <rect x="94" y="10" width="74" height="34" rx="6" fill="#0f172a" stroke="#243247"></rect>
-                <text x="131" y="31" text-anchor="middle" fill="#cbd5e1" font-size="10">re / XPath</text>
-                <path d="M168 27 L184 27" stroke="#38bdf8" stroke-width="1.5"></path>
-                <rect x="184" y="10" width="70" height="34" rx="6" fill="#0f172a" stroke="#243247"></rect>
-                <text x="219" y="31" text-anchor="middle" fill="#cbd5e1" font-size="10">Firefox/МИС</text>
-                <path d="M254 27 L270 27" stroke="#10b981" stroke-width="1.5"></path>
-                <rect x="270" y="10" width="48" height="34" rx="6" fill="#0f172a" stroke="#10b981"></rect>
-                <text x="294" y="31" text-anchor="middle" fill="#10b981" font-size="10">Отчёт</text>
-              </svg>
+            <div class="card-widget widget-log" aria-hidden="true">
+              <div class="log-row"><span class="t-ok">[calls_parser]</span> SLA 94.2% · dynamic operators</div>
+              <div class="log-row"><span class="t-cyan">[AutomatorMIS]</span> builtinNotify -> recovered (F7/F8)</div>
             </div>
             <ul class="card-metrics">
               <li>calls_parser: динамический учёт операторов и пропущенных по окнам</li>
-              <li>AutomatorMIS: Smart Error Recovery (builtinNotify) и клавиши F7/F8</li>
+              <li>AutomatorMIS: Smart Error Recovery и запись статуса в Excel</li>
             </ul>
             <div class="card-tags">
               <span>Python</span><span>Tkinter</span><span>Selenium</span><span>openpyxl</span>
             </div>
-            <button class="card-btn" type="button" data-open-modal="medauto">Детали и архитектура</button>
+            <div class="card-footer">
+              <button class="card-btn" type="button" data-open-modal="medauto">Детали</button>
+              <span class="repo-badge-private">Private repo / Демо по запросу</span>
+            </div>
           </article>
 
-          <article class="project-card" data-id="leadscout" data-categories="automation python ai-video">
+          <article class="project-card project-card--compact spotlight-card reveal" data-id="leadscout" data-categories="automation python ai-video">
             <div class="card-top">
               <span class="badge badge-ready">Рабочий демон</span>
               <span class="mono-dim">12 файлов</span>
@@ -364,63 +436,60 @@
             <p class="card-summary">
               Локальный мониторинг заказов Kwork и Telegram-чатов по регулярным триггерам, с SQLite-дедупликацией, черновиками откликов и ботом уведомлений.
             </p>
-            <div class="card-diagram" aria-hidden="true">
-              <svg viewBox="0 0 320 56" width="100%" height="56">
-                <rect x="2" y="10" width="74" height="34" rx="6" fill="#0f172a" stroke="#243247"></rect>
-                <text x="39" y="31" text-anchor="middle" fill="#cbd5e1" font-size="10">Kwork/TG</text>
-                <path d="M76 27 L92 27" stroke="#38bdf8" stroke-width="1.5"></path>
-                <rect x="92" y="10" width="72" height="34" rx="6" fill="#0f172a" stroke="#243247"></rect>
-                <text x="128" y="31" text-anchor="middle" fill="#cbd5e1" font-size="10">Фильтр SQL</text>
-                <path d="M164 27 L180 27" stroke="#38bdf8" stroke-width="1.5"></path>
-                <rect x="180" y="10" width="70" height="34" rx="6" fill="#0f172a" stroke="#243247"></rect>
-                <text x="215" y="31" text-anchor="middle" fill="#cbd5e1" font-size="10">Gemini/Tpl</text>
-                <path d="M250 27 L266 27" stroke="#38bdf8" stroke-width="1.5"></path>
-                <rect x="266" y="10" width="52" height="34" rx="6" fill="#0f172a" stroke="#38bdf8"></rect>
-                <text x="292" y="31" text-anchor="middle" fill="#38bdf8" font-size="10">TG Bot</text>
-              </svg>
+            <div class="card-widget widget-log" aria-hidden="true">
+              <div class="log-row"><span class="t-cyan">[Kwork x7]</span> TECH_HOT regex -> seen_leads.db</div>
+              <div class="log-row"><span class="t-ok">[TG Bot]</span> draft ready · --dry-run / --once</div>
             </div>
             <ul class="card-metrics">
-              <li>7 категорий Kwork + двухступенчатые регулярные фильтры TECH_HOT</li>
-              <li>Режимы --dry-run, --once и фоновый цикл с базой seen_leads.db</li>
+              <li>7 категорий Kwork + двухступенчатые фильтры TECH_HOT</li>
+              <li>Генерация черновиков отклика (Gemini / шаблоны) без дублей</li>
             </ul>
             <div class="card-tags">
               <span>httpx</span><span>BeautifulSoup</span><span>SQLite</span><span>Telethon</span>
             </div>
-            <button class="card-btn" type="button" data-open-modal="leadscout">Детали и архитектура</button>
+            <div class="card-footer">
+              <button class="card-btn" type="button" data-open-modal="leadscout">Детали</button>
+              <span class="repo-badge-private">Private repo / Демо по запросу</span>
+            </div>
           </article>
 
-          <article class="project-card" data-id="fragcut" data-categories="ai-video python">
+          <article class="project-card project-card--compact spotlight-card reveal" data-id="fragcut" data-categories="ai-video python">
             <div class="card-top">
               <span class="badge badge-wip">В разработке: Этап 2/4</span>
               <span class="mono-dim">MVP GUI + Scan</span>
             </div>
             <h3>FragCut</h3>
             <p class="card-summary">
-              Оффлайн-утилита поиска хайлайтов по аудиопикам и экспорта нарезок без перекодирования или FCP7 XML для Premiere Pro / DaVinci Resolve.
+              Оффлайн-утилита поиска хайлайтов по аудиопикам и экспорта нарезок без перекодирования или FCP7 XML для Premiere Pro и DaVinci Resolve.
             </p>
-            <div class="card-diagram" aria-hidden="true">
-              <svg viewBox="0 0 320 56" width="100%" height="56">
-                <rect x="2" y="10" width="74" height="34" rx="6" fill="#0f172a" stroke="#10b981"></rect>
-                <text x="39" y="31" text-anchor="middle" fill="#10b981" font-size="10">UI + ffprobe</text>
-                <path d="M76 27 L92 27" stroke="#38bdf8" stroke-width="1.5"></path>
-                <rect x="92" y="10" width="74" height="34" rx="6" fill="#0f172a" stroke="#f59e0b" stroke-dasharray="4 3"></rect>
-                <text x="129" y="31" text-anchor="middle" fill="#fbbf24" font-size="10">PCM RMS (wip)</text>
-                <path d="M166 27 L182 27" stroke="#64748b" stroke-width="1.5"></path>
-                <rect x="182" y="10" width="66" height="34" rx="6" fill="#0f172a" stroke="#334155" stroke-dasharray="4 3"></rect>
-                <text x="215" y="31" text-anchor="middle" fill="#94a3b8" font-size="10">-c copy</text>
-                <path d="M248 27 L264 27" stroke="#64748b" stroke-width="1.5"></path>
-                <rect x="264" y="10" width="54" height="34" rx="6" fill="#0f172a" stroke="#334155" stroke-dasharray="4 3"></rect>
-                <text x="291" y="31" text-anchor="middle" fill="#94a3b8" font-size="10">XML</text>
-              </svg>
+            <div class="card-widget widget-wave" aria-hidden="true">
+              <div class="wave-bars">
+                <span style="height: 28%"></span>
+                <span style="height: 44%"></span>
+                <span style="height: 86%" class="peak"></span>
+                <span style="height: 52%"></span>
+                <span style="height: 32%"></span>
+                <span style="height: 92%" class="peak"></span>
+                <span style="height: 68%"></span>
+                <span style="height: 36%"></span>
+                <span style="height: 78%" class="peak"></span>
+                <span style="height: 46%"></span>
+                <span style="height: 30%"></span>
+                <span style="height: 58%"></span>
+              </div>
+              <span class="wave-meta">ffprobe OK · Stage 2/4</span>
             </div>
             <ul class="card-metrics">
-              <li>Готово: CustomTkinter UI, сканер ffprobe с CREATE_NO_WINDOW, _MEIPASS</li>
-              <li>В плане Этапов 3-4: потоковый numpy RMS, lossless-резка и XML</li>
+              <li>Готово: CustomTkinter UI, сканер ffprobe с _MEIPASS и CREATE_NO_WINDOW</li>
+              <li>В плане: потоковый numpy RMS, lossless-резка и FCP7 XML</li>
             </ul>
             <div class="card-tags">
               <span>CustomTkinter</span><span>ffprobe</span><span>numpy</span><span>PyInstaller</span>
             </div>
-            <button class="card-btn" type="button" data-open-modal="fragcut">Детали и статус</button>
+            <div class="card-footer">
+              <button class="card-btn" type="button" data-open-modal="fragcut">Детали</button>
+              <span class="repo-badge-private">Private repo / Демо по запросу</span>
+            </div>
           </article>
         </div>
       </div>
@@ -428,23 +497,23 @@
 
     <section id="stack" class="section section-alt">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <div>
             <span class="eyebrow">Технический профиль</span>
-            <h2>Реальный стек без преувеличений</h2>
+            <h2>Инженерный стек</h2>
           </div>
           <p class="section-sub">
-            Чётко разделяю инструменты ежедневной инженерной практики и прикладную автоматизацию, где собираю решения через постановку ТЗ, ИИ-генерацию и ручную отладку.
+            Сочетаю опыт сопровождения живой корпоративной инфраструктуры с разработкой прикладных сервисов, парсеров и AI-пайплайнов на Python.
           </p>
         </div>
 
         <div class="stack-grid">
-          <div class="stack-box">
+          <div class="stack-box spotlight-card reveal">
             <div class="stack-head">
               <span class="stack-dot dot-green"></span>
-              <h3>Уверенная ежедневная база</h3>
+              <h3>Инфраструктура и эксплуатация</h3>
             </div>
-            <p class="stack-desc">Системы, с которыми работал почти 3 года в живой инфраструктуре и поддержке пользователей.</p>
+            <p class="stack-desc">Около 3 лет ежедневной работы в живой корпоративной сети, поддержке пользователей и сопровождении отраслевых систем.</p>
             <div class="stack-pills">
               <span>Windows 10/11</span>
               <span>Альт Линукс (MATE)</span>
@@ -457,38 +526,38 @@
             </div>
           </div>
 
-          <div class="stack-box">
+          <div class="stack-box spotlight-card reveal">
             <div class="stack-head">
               <span class="stack-dot dot-blue"></span>
-              <h3>Автоматизация и Python (с ИИ-стеком)</h3>
+              <h3>Python и автоматизация</h3>
             </div>
-            <p class="stack-desc">Скрипты, парсеры и локальные сервисы: от формулировки архитектуры и прототипа до доработки и тестов.</p>
+            <p class="stack-desc">Проектирование архитектуры, сборка через ИИ-стек, ручная отладка, покрытие тестами pytest и упаковка в Docker или .exe.</p>
             <div class="stack-pills">
               <span>Python 3.11+</span>
-              <span>FastAPI / Jinja2</span>
-              <span>pandas / openpyxl</span>
-              <span>Selenium / UI.Vision</span>
-              <span>Tkinter / CustomTkinter</span>
-              <span>SQLite / JSON</span>
-              <span>httpx / BeautifulSoup</span>
+              <span>FastAPI / Uvicorn</span>
+              <span>Pydantic v2 / lxml</span>
+              <span>openpyxl / pandas</span>
+              <span>SQLite WAL / Docker</span>
+              <span>Selenium / CustomTkinter</span>
+              <span>httpx / pytest</span>
               <span>PyInstaller / Git</span>
             </div>
           </div>
 
-          <div class="stack-box">
+          <div class="stack-box spotlight-card reveal">
             <div class="stack-head">
               <span class="stack-dot dot-amber"></span>
-              <h3>LLM и AI-видеопродакшн</h3>
+              <h3>LLM и AI-медиа</h3>
             </div>
-            <p class="stack-desc">Практика с API языковых моделей, локальными нейросетями на RTX 4060 Ti и полным циклом роликов 9:16.</p>
+            <p class="stack-desc">Интеграция API языковых моделей с фолбэками, локальный инференс на RTX 4060 Ti и автоматизированный монтаж 9:16.</p>
             <div class="stack-pills">
               <span>Prompt Engineering</span>
-              <span>Gemini / Groq / Lumean</span>
+              <span>Gemini / Groq / OpenAI API</span>
               <span>LM Studio (локальные LLM)</span>
               <span>Wan 2.1 / 2.2 (Wan2GP)</span>
               <span>faster-whisper</span>
               <span>FFmpeg (-c copy / NVENC)</span>
-              <span>ElevenLabs</span>
+              <span>ElevenLabs / Lumean</span>
               <span>Adobe Premiere Pro</span>
             </div>
           </div>
@@ -498,7 +567,7 @@
 
     <section id="process" class="section">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <div>
             <span class="eyebrow">Подход к работе</span>
             <h2>Как довожу задачу до результата</h2>
@@ -506,25 +575,25 @@
         </div>
 
         <div class="process-grid">
-          <div class="step-card">
+          <div class="step-card spotlight-card reveal">
             <span class="step-num">01</span>
             <h3>Разбор узкого места</h3>
-            <p>Фиксирую, где именно теряется время или возникают ошибки: грязный прайс, нестабильный API или ручной перенос данных.</p>
+            <p>Фиксирую, где теряется время или возникают ошибки: грязный прайс, нестабильный API или ручной перенос данных.</p>
           </div>
-          <div class="step-card">
+          <div class="step-card spotlight-card reveal">
             <span class="step-num">02</span>
             <h3>Простой устойчивый стек</h3>
-            <p>Выбираю минимальную архитектуру без лишнего усложнения: локальный скрипт, SQLite, JSON или аккуратный GUI в один .exe.</p>
+            <p>Выбираю минимальную архитектуру без лишнего усложнения: FastAPI, SQLite, XML/JSON или компактный GUI в один .exe.</p>
           </div>
-          <div class="step-card">
+          <div class="step-card spotlight-card reveal">
             <span class="step-num">03</span>
             <h3>Фолбэки и проверки</h3>
-            <p>Добавляю запасные провайдеры, валидаторы формата и логи, чтобы утилита не падала на первом нестандартном файле.</p>
+            <p>Добавляю запасные провайдеры, строгие валидаторы Pydantic/lxml и автотесты, чтобы сервис не падал на нестандартных данных.</p>
           </div>
-          <div class="step-card">
+          <div class="step-card spotlight-card reveal">
             <span class="step-num">04</span>
             <h3>Прозрачная сдача</h3>
-            <p>Отдаю рабочий код, понятную инструкцию запуска и проверенный результат на тестовых или реальных данных.</p>
+            <p>Передаю чистый репозиторий, понятную инструкцию запуска и подтверждённый прогон на реальных или стресс-данных.</p>
           </div>
         </div>
       </div>
@@ -532,27 +601,27 @@
 
     <section id="contacts" class="section section-alt">
       <div class="container">
-        <div class="contact-banner">
+        <div class="contact-banner spotlight-card reveal">
           <div>
             <span class="eyebrow">Связь</span>
-            <h2>Готов обсудить задачи по автоматизации, QA и AI-пайплайнам</h2>
+            <h2>Открыт к задачам по автоматизации, backend и AI-пайплайнам</h2>
             <p class="section-sub">
               Образование: Новосибирский технический колледж им. А.И. Покрышкина (техник-мехатроник, диплом с отличием). Формат: полная удалёнка, часовой пояс UTC+5 (МСК+2).
             </p>
           </div>
 
           <div class="contact-cards">
-            <div class="contact-item">
+            <div class="contact-item spotlight-card">
               <span class="contact-label">Telegram</span>
               <a class="contact-value" href="https://t.me/artemhlbk" target="_blank" rel="noopener noreferrer">@artemhlbk</a>
               <button class="copy-btn" type="button" data-copy="@artemhlbk">Копировать</button>
             </div>
-            <div class="contact-item">
+            <div class="contact-item spotlight-card">
               <span class="contact-label">GitHub</span>
               <a class="contact-value" href="https://github.com/owl-builds" target="_blank" rel="noopener noreferrer">github.com/owl-builds</a>
               <button class="copy-btn" type="button" data-copy="https://github.com/owl-builds">Копировать</button>
             </div>
-            <div class="contact-item">
+            <div class="contact-item spotlight-card">
               <span class="contact-label">Email</span>
               <a class="contact-value" href="mailto:efimenko2002@gmail.com">efimenko2002@gmail.com</a>
               <button class="copy-btn" type="button" data-copy="efimenko2002@gmail.com">Копировать</button>
@@ -565,15 +634,19 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>Артём Ефименко, 2026</span>
-      <span>Собрано без внешних картинок и тяжёлых фреймворков</span>
+      <span>© 2026 owl-builds · Артём Ефименко</span>
+      <div class="footer-links">
+        <a href="https://t.me/artemhlbk" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="https://github.com/owl-builds" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:efimenko2002@gmail.com">Email</a>
+      </div>
     </div>
   </footer>
 
   <div class="modal-backdrop" id="project-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-dialog">
       <button class="modal-close" type="button" id="modal-close" aria-label="Закрыть окно">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
@@ -603,8 +676,12 @@
           <div class="card-tags" id="modal-stack"></div>
         </div>
       </div>
+
+      <div class="modal-actions" id="modal-actions"></div>
     </div>
   </div>
+
+  <div class="toast" id="copy-toast" role="status" aria-live="polite" hidden></div>
 
   <script src="script.js"></script>
 </body>
