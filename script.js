@@ -3,7 +3,7 @@
 
   const PROJECT_DETAILS = {
     invoice_1c_bridge: {
-      status: "Open Source · Готовый веб-сервис",
+      status: "Public Repo · Готовый веб-сервис",
       statusClass: "badge-ready",
       scale: "FastAPI + 18 тестов pytest",
       title: "invoice_1c_bridge",
@@ -22,7 +22,7 @@
       stack: ["Python", "FastAPI", "Pydantic v2", "LLM API", "CommerceML 2.08", "SQLite", "Telegram Bot API", "Docker"]
     },
     feedforge: {
-      status: "Open Source · Готовый сервис v2.0",
+      status: "Public Repo · Готовый сервис v2.0",
       statusClass: "badge-ready",
       scale: "5 000 строк за 7.7 с",
       title: "FeedForge v2: Avito и Kaspi XML",
@@ -62,7 +62,7 @@
       stack: ["Python", "FastAPI", "SQLite WAL", "FFmpeg", "faster-whisper", "Lumean API", "Gemini Vision", "Telegram Bot"]
     },
     tourscout: {
-      status: "Open Source · Готовый веб-сервис",
+      status: "Public Repo · Готовый веб-сервис",
       statusClass: "badge-ready",
       scale: "18 файлов / SSE + Fallback",
       title: "TourScout v2",
@@ -161,154 +161,450 @@
 
   const prefersReducedMotion =
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hasFinePointer =
+    window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  /* 1. Scroll Progress Bar */
-  const progressBar = document.getElementById("scroll-progress");
-  if (progressBar) {
-    let ticking = false;
-    function updateScrollProgress() {
-      ticking = false;
-      const docEl = document.documentElement;
-      const scrollMax = docEl.scrollHeight - window.innerHeight;
-      const ratio = scrollMax > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollMax)) : 0;
-      progressBar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+  /* 1. Interactive Canvas Dot Grid */
+  const bgCanvas = document.getElementById("bg-grid-canvas");
+  if (bgCanvas && bgCanvas.getContext) {
+    const ctx = bgCanvas.getContext("2d");
+    const spacing = 24;
+    const radius = 160;
+    const radiusSq = radius * radius;
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let pointerX = -9999;
+    let pointerY = -9999;
+    let smoothX = -9999;
+    let smoothY = -9999;
+    let gridRaf = 0;
+
+    function resizeGrid() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      bgCanvas.width = Math.floor(width * dpr);
+      bgCanvas.height = Math.floor(height * dpr);
+      bgCanvas.style.width = width + "px";
+      bgCanvas.style.height = height + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawGrid();
     }
-    window.addEventListener("scroll", function () {
-      if (!ticking) {
-        ticking = true;
-        window.requestAnimationFrame(updateScrollProgress);
-      }
-    }, { passive: true });
-    updateScrollProgress();
-  }
 
-  /* 2. Spotlight Cursor Effect */
-  if (!prefersReducedMotion && window.matchMedia("(hover: hover)").matches) {
-    document.querySelectorAll(".spotlight-card").forEach(function (card) {
-      card.addEventListener("pointermove", function (event) {
-        const rect = card.getBoundingClientRect();
-        const x = ((event.clientX - rect.left) / rect.width) * 100;
-        const y = ((event.clientY - rect.top) / rect.height) * 100;
-        card.style.setProperty("--x", x.toFixed(1) + "%");
-        card.style.setProperty("--y", y.toFixed(1) + "%");
+    function drawGrid() {
+      ctx.clearRect(0, 0, width, height);
+      const centerX = width * 0.5;
+      const centerY = height * 0.28;
+      const maxFadeDist = Math.max(width, height) * 0.72;
+      const interactive = hasFinePointer && !prefersReducedMotion && smoothX > -1000;
+
+      for (let y = spacing * 0.5; y < height; y += spacing) {
+        for (let x = spacing * 0.5; x < width; x += spacing) {
+          const cdx = x - centerX;
+          const cdy = y - centerY;
+          const vignette = Math.max(0.18, 1 - Math.hypot(cdx, cdy) / maxFadeDist);
+          let alpha = 0.14 * vignette;
+          let dotSize = 1;
+          let r = 148;
+          let g = 163;
+          let b = 184;
+
+          if (interactive) {
+            const dx = x - smoothX;
+            const dy = y - smoothY;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < radiusSq) {
+              const t = 1 - Math.sqrt(distSq) / radius;
+              const smoothT = t * t;
+              alpha = Math.min(0.82, alpha + smoothT * 0.62);
+              dotSize = 1 + smoothT * 1.15;
+              const mix = (x + y) % 48 === 0 ? 1 : 0;
+              r = mix ? 16 : 56;
+              g = mix ? 185 : 189;
+              b = mix ? 129 : 248;
+
+              if (smoothT > 0.28) {
+                ctx.fillStyle = "rgba(" + r + "," + g + "," + b + "," + (smoothT * 0.15).toFixed(3) + ")";
+                ctx.beginPath();
+                ctx.arc(x, y, dotSize * 2.5, 0, Math.PI * 2);
+                ctx.fill();
+              }
+            }
+          }
+
+          ctx.fillStyle = "rgba(" + r + "," + g + "," + b + "," + alpha.toFixed(3) + ")";
+          ctx.beginPath();
+          ctx.arc(x, y, dotSize, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    function tickGrid() {
+      gridRaf = 0;
+      if (document.hidden) {
+        return;
+      }
+      if (pointerX < -1000) {
+        smoothX = -9999;
+        smoothY = -9999;
+        drawGrid();
+        return;
+      }
+      if (smoothX < -1000) {
+        smoothX = pointerX;
+        smoothY = pointerY;
+      } else {
+        smoothX += (pointerX - smoothX) * 0.22;
+        smoothY += (pointerY - smoothY) * 0.22;
+      }
+      drawGrid();
+      if (Math.abs(pointerX - smoothX) > 0.4 || Math.abs(pointerY - smoothY) > 0.4) {
+        gridRaf = window.requestAnimationFrame(tickGrid);
+      }
+    }
+
+    if (hasFinePointer && !prefersReducedMotion) {
+      window.addEventListener("pointermove", function (event) {
+        pointerX = event.clientX;
+        pointerY = event.clientY;
+        if (!gridRaf && !document.hidden) {
+          gridRaf = window.requestAnimationFrame(tickGrid);
+        }
       }, { passive: true });
-    });
-  }
 
-  /* 3. Hero Live Terminal Typewriter */
-  const terminalOutput = document.getElementById("terminal-output");
-  if (terminalOutput) {
-    const scenarios = [
-      {
-        cmd: "feed-forge --stress 5000 --format both",
-        tag: "OK",
-        tagClass: "t-ok",
-        result: "7.7s · 20.18 MB · 3 100 Avito / 3 550 Kaspi (0 XML errors)"
-      },
-      {
-        cmd: "invoice-1c-bridge parse samples/03_invoice_supplier.pdf",
-        tag: "VALID",
-        tagClass: "t-ok",
-        result: "Pydantic v2 OK · CommerceML 2.08 XML exported · 18/18 pytest"
-      },
-      {
-        cmd: "contentforge render --project 30 --target 9:16",
-        tag: "PASS",
-        tagClass: "t-cyan",
-        result: "Render #103 · 29.7s · 66/66 ASS words · 0 scene repeats"
-      },
-      {
-        cmd: "tourscout-v2 stream --fallback serper,tavily,ddg",
-        tag: "SSE",
-        tagClass: "t-cyan",
-        result: "Semaphore(4) fact-check · Groq Whisper + json_repair OK"
-      }
-    ];
-
-    function buildTerminalRow(item, cmdText, showResult) {
-      const wrap = document.createDocumentFragment();
-      const line1 = document.createElement("div");
-      line1.className = "t-line";
-      const promptSpan = document.createElement("span");
-      promptSpan.className = "t-prompt";
-      promptSpan.textContent = "$ ";
-      const cmdSpan = document.createElement("span");
-      cmdSpan.className = "t-cmd";
-      cmdSpan.textContent = cmdText;
-      line1.appendChild(promptSpan);
-      line1.appendChild(cmdSpan);
-      wrap.appendChild(line1);
-
-      if (showResult) {
-        const line2 = document.createElement("div");
-        line2.className = "t-line";
-        const tagSpan = document.createElement("span");
-        tagSpan.className = item.tagClass;
-        tagSpan.textContent = item.tag + " ";
-        const resSpan = document.createElement("span");
-        resSpan.className = "t-muted";
-        resSpan.textContent = item.result;
-        line2.appendChild(tagSpan);
-        line2.appendChild(resSpan);
-        wrap.appendChild(line2);
-      }
-      return wrap;
-    }
-
-    function renderStaticTerminal() {
-      terminalOutput.innerHTML = "";
-      scenarios.forEach(function (item) {
-        terminalOutput.appendChild(buildTerminalRow(item, item.cmd, true));
+      document.addEventListener("pointerleave", function () {
+        pointerX = -9999;
+        pointerY = -9999;
+        if (!gridRaf && !document.hidden) {
+          gridRaf = window.requestAnimationFrame(tickGrid);
+        }
       });
     }
 
-    if (prefersReducedMotion) {
-      renderStaticTerminal();
-    } else {
-      const historyRows = [];
-      let index = 0;
+    window.addEventListener("resize", resizeGrid, { passive: true });
+    resizeGrid();
+  }
 
-      function runScenario() {
-        const current = scenarios[index];
-        let charPos = 0;
+  /* 2. Live SVG Owl Logo (Pupil tracking + Blinking) */
+  const owlEyes = document.getElementById("owl-eyes");
+  const pupilLeft = document.getElementById("owl-pupil-left");
+  const pupilRight = document.getElementById("owl-pupil-right");
 
-        function typeStep() {
-          terminalOutput.innerHTML = "";
-          historyRows.forEach(function (prev) {
-            terminalOutput.appendChild(buildTerminalRow(prev, prev.cmd, true));
-          });
-          terminalOutput.appendChild(
-            buildTerminalRow(current, current.cmd.slice(0, charPos), false)
-          );
+  if (owlEyes && pupilLeft && pupilRight && !prefersReducedMotion) {
+    let targetPx = 0;
+    let targetPy = 0;
+    let curPx = 0;
+    let curPy = 0;
+    let owlRaf = 0;
 
-          if (charPos < current.cmd.length) {
-            charPos += 1;
-            setTimeout(typeStep, 26);
-          } else {
-            setTimeout(function () {
-              terminalOutput.innerHTML = "";
-              historyRows.forEach(function (prev) {
-                terminalOutput.appendChild(buildTerminalRow(prev, prev.cmd, true));
-              });
-              terminalOutput.appendChild(buildTerminalRow(current, current.cmd, true));
-
-              historyRows.push(current);
-              if (historyRows.length > 2) {
-                historyRows.shift();
-              }
-              index = (index + 1) % scenarios.length;
-              setTimeout(runScenario, 1900);
-            }, 260);
-          }
-        }
-        typeStep();
+    function tickOwl() {
+      owlRaf = 0;
+      if (document.hidden) {
+        return;
       }
+      curPx += (targetPx - curPx) * 0.16;
+      curPy += (targetPy - curPy) * 0.16;
+      pupilLeft.setAttribute("cx", (13.8 + curPx).toFixed(2));
+      pupilLeft.setAttribute("cy", (18.2 + curPy).toFixed(2));
+      pupilRight.setAttribute("cx", (22.2 + curPx).toFixed(2));
+      pupilRight.setAttribute("cy", (18.2 + curPy).toFixed(2));
 
-      runScenario();
+      if (Math.abs(targetPx - curPx) > 0.02 || Math.abs(targetPy - curPy) > 0.02) {
+        owlRaf = window.requestAnimationFrame(tickOwl);
+      }
+    }
+
+    if (hasFinePointer) {
+      window.addEventListener("pointermove", function (event) {
+        const rect = owlEyes.getBoundingClientRect();
+        const cx = rect.left + rect.width * 0.5;
+        const cy = rect.top + rect.height * 0.5;
+        const angle = Math.atan2(event.clientY - cy, event.clientX - cx);
+        const dist = Math.min(1, Math.hypot(event.clientX - cx, event.clientY - cy) / 260);
+        const maxShift = 1.35 * dist;
+        targetPx = Math.cos(angle) * maxShift;
+        targetPy = Math.sin(angle) * maxShift;
+        if (!owlRaf && !document.hidden) {
+          owlRaf = window.requestAnimationFrame(tickOwl);
+        }
+      }, { passive: true });
+    }
+
+    function scheduleBlink() {
+      const delay = 5000 + Math.floor(Math.random() * 2200);
+      setTimeout(function () {
+        if (!document.hidden) {
+          owlEyes.classList.add("is-blinking");
+          setTimeout(function () {
+            owlEyes.classList.remove("is-blinking");
+          }, 160);
+        }
+        scheduleBlink();
+      }, delay);
+    }
+    scheduleBlink();
+  }
+
+  /* 3. Scroll Progress, Compact Header & Scroll-Spy */
+  const progressBar = document.getElementById("scroll-progress");
+  const siteHeader = document.getElementById("site-header");
+  const spyLinks = Array.from(document.querySelectorAll(".main-nav a[data-nav-target]"));
+  const spySections = spyLinks
+    .map(function (link) {
+      return {
+        link: link,
+        section: document.getElementById(link.getAttribute("data-nav-target"))
+      };
+    })
+    .filter(function (entry) { return Boolean(entry.section); });
+
+  let scrollTicking = false;
+  function updateOnScroll() {
+    scrollTicking = false;
+    const scrollY = window.scrollY;
+
+    if (progressBar) {
+      const docEl = document.documentElement;
+      const scrollMax = docEl.scrollHeight - window.innerHeight;
+      const ratio = scrollMax > 0 ? Math.min(1, Math.max(0, scrollY / scrollMax)) : 0;
+      progressBar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+    }
+
+    if (siteHeader) {
+      siteHeader.classList.toggle("is-scrolled", scrollY > 24);
+    }
+
+    if (spySections.length) {
+      const offsetLine = scrollY + 140;
+      let activeEntry = null;
+      spySections.forEach(function (entry) {
+        if (entry.section.offsetTop <= offsetLine) {
+          activeEntry = entry;
+        }
+      });
+      if (window.innerHeight + scrollY >= document.documentElement.scrollHeight - 24) {
+        activeEntry = spySections[spySections.length - 1];
+      }
+      spySections.forEach(function (entry) {
+        entry.link.classList.toggle("is-current", entry === activeEntry);
+      });
     }
   }
 
-  /* 4. Hero Metric Counters */
+  window.addEventListener("scroll", function () {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      window.requestAnimationFrame(updateOnScroll);
+    }
+  }, { passive: true });
+  updateOnScroll();
+
+  /* 4. Spotlight, Micro-3D Tilt & Magnetic Buttons */
+  if (hasFinePointer && !prefersReducedMotion) {
+    document.querySelectorAll(".spotlight-card").forEach(function (card) {
+      const isFeatured = card.classList.contains("project-card--featured");
+      card.addEventListener("pointermove", function (event) {
+        const rect = card.getBoundingClientRect();
+        const px = (event.clientX - rect.left) / rect.width;
+        const py = (event.clientY - rect.top) / rect.height;
+        card.style.setProperty("--x", (px * 100).toFixed(1) + "%");
+        card.style.setProperty("--y", (py * 100).toFixed(1) + "%");
+
+        if (isFeatured) {
+          const rx = ((0.5 - py) * 5.2).toFixed(2);
+          const ry = ((px - 0.5) * 5.2).toFixed(2);
+          card.classList.add("is-tilting");
+          card.style.setProperty("--rx", rx + "deg");
+          card.style.setProperty("--ry", ry + "deg");
+          card.style.setProperty("--ty", "-2px");
+        }
+      }, { passive: true });
+
+      if (isFeatured) {
+        card.addEventListener("pointerleave", function () {
+          card.classList.remove("is-tilting");
+          card.style.setProperty("--rx", "0deg");
+          card.style.setProperty("--ry", "0deg");
+          card.style.setProperty("--ty", "0px");
+        });
+      }
+    });
+
+    document.querySelectorAll(".btn-primary, .nav-cta").forEach(function (btn) {
+      btn.addEventListener("pointermove", function (event) {
+        const rect = btn.getBoundingClientRect();
+        const dx = (event.clientX - (rect.left + rect.width * 0.5)) / (rect.width * 0.5);
+        const dy = (event.clientY - (rect.top + rect.height * 0.5)) / (rect.height * 0.5);
+        btn.classList.add("is-magnet-active");
+        btn.style.setProperty("--mx", (dx * 4.5).toFixed(2) + "px");
+        btn.style.setProperty("--my", (dy * 4.5).toFixed(2) + "px");
+      }, { passive: true });
+
+      btn.addEventListener("pointerleave", function () {
+        btn.classList.remove("is-magnet-active");
+        btn.style.setProperty("--mx", "0px");
+        btn.style.setProperty("--my", "0px");
+      });
+    });
+  }
+
+  /* 5. Interactive Hero Terminal with 4 Clickable Tabs */
+  const terminalOutput = document.getElementById("terminal-output");
+  const terminalTabs = Array.from(document.querySelectorAll(".t-tab"));
+  if (terminalOutput && terminalTabs.length) {
+    const scenarios = [
+      {
+        cmd: "invoice-1c-bridge parse samples/03_invoice_supplier.pdf",
+        lines: [
+          { tag: "VALID", tagClass: "t-ok", text: "Pydantic v2 ИНН/БИН OK -> CommerceML 2.08 XML" },
+          { tag: "DONE", tagClass: "t-cyan", text: "SQLite audit #42 · Telegram dry_run · pytest 18/18" }
+        ]
+      },
+      {
+        cmd: "feed-forge --stress 5000 --format both",
+        lines: [
+          { tag: "OK", tagClass: "t-ok", text: "7.7s · 20.18 MB RAM · lxml recover=False" },
+          { tag: "XML", tagClass: "t-cyan", text: "3 100 Avito v3 / 3 550 Kaspi (0 errors) · pytest 19/19" }
+        ]
+      },
+      {
+        cmd: "contentforge render --project 30 --target 9:16",
+        lines: [
+          { tag: "PASS", tagClass: "t-ok", text: "Render #103 · 29.7s · 66/66 ASS whisper verified" },
+          { tag: "QA", tagClass: "t-cyan", text: "13 2K clips round-robin · 0 scene repeats" }
+        ]
+      },
+      {
+        cmd: "tourscout-v2 stream --fallback serper,tavily,ddg",
+        lines: [
+          { tag: "SSE", tagClass: "t-cyan", text: "Semaphore(4) fact-check wave 1/2 streaming" },
+          { tag: "OK", tagClass: "t-ok", text: "Groq Whisper + json_repair · 94% match score" }
+        ]
+      }
+    ];
+
+    let activeTab = 0;
+    let runToken = 0;
+    let typeTimer = null;
+    let cycleTimer = null;
+
+    function setActiveTabUI(idx) {
+      terminalTabs.forEach(function (tab, i) {
+        const active = i === idx;
+        tab.classList.toggle("is-active", active);
+        tab.setAttribute("aria-selected", String(active));
+      });
+    }
+
+    function createCmdLine(text) {
+      const row = document.createElement("div");
+      row.className = "t-line";
+      const p = document.createElement("span");
+      p.className = "t-prompt";
+      p.textContent = "$ ";
+      const c = document.createElement("span");
+      c.className = "t-cmd";
+      c.textContent = text;
+      row.appendChild(p);
+      row.appendChild(c);
+      return row;
+    }
+
+    function createOutLine(line) {
+      const row = document.createElement("div");
+      row.className = "t-line";
+      const t = document.createElement("span");
+      t.className = line.tagClass;
+      t.textContent = line.tag + " ";
+      const m = document.createElement("span");
+      m.className = "t-muted";
+      m.textContent = line.text;
+      row.appendChild(t);
+      row.appendChild(m);
+      return row;
+    }
+
+    function renderInstant(idx) {
+      const sc = scenarios[idx];
+      setActiveTabUI(idx);
+      terminalOutput.innerHTML = "";
+      terminalOutput.appendChild(createCmdLine(sc.cmd));
+      sc.lines.forEach(function (ln) {
+        terminalOutput.appendChild(createOutLine(ln));
+      });
+    }
+
+    function playScenario(idx, autoAdvance) {
+      activeTab = idx;
+      runToken += 1;
+      const token = runToken;
+      if (typeTimer) { clearTimeout(typeTimer); }
+      if (cycleTimer) { clearTimeout(cycleTimer); }
+
+      if (prefersReducedMotion) {
+        renderInstant(idx);
+        return;
+      }
+
+      const sc = scenarios[idx];
+      setActiveTabUI(idx);
+      terminalOutput.innerHTML = "";
+      const cmdRow = createCmdLine("");
+      const cmdSpan = cmdRow.querySelector(".t-cmd");
+      terminalOutput.appendChild(cmdRow);
+
+      let charPos = 0;
+      function typeChar() {
+        if (token !== runToken) { return; }
+        if (charPos <= sc.cmd.length) {
+          cmdSpan.textContent = sc.cmd.slice(0, charPos);
+          charPos += 1;
+          typeTimer = setTimeout(typeChar, 22);
+        } else {
+          let lineIdx = 0;
+          function appendNextLine() {
+            if (token !== runToken) { return; }
+            if (lineIdx < sc.lines.length) {
+              terminalOutput.appendChild(createOutLine(sc.lines[lineIdx]));
+              lineIdx += 1;
+              typeTimer = setTimeout(appendNextLine, 160);
+            } else if (autoAdvance) {
+              cycleTimer = setTimeout(function () {
+                if (token === runToken && !document.hidden) {
+                  playScenario((idx + 1) % scenarios.length, true);
+                }
+              }, 2800);
+            }
+          }
+          typeTimer = setTimeout(appendNextLine, 140);
+        }
+      }
+      typeChar();
+    }
+
+    terminalTabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        const idx = Number(tab.getAttribute("data-tab") || "0");
+        playScenario(idx, true);
+      });
+    });
+
+    if (prefersReducedMotion) {
+      renderInstant(0);
+    } else {
+      playScenario(0, true);
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden && !prefersReducedMotion) {
+        playScenario(activeTab, true);
+      }
+    });
+  }
+
+  /* 6. Hero Metric Counters */
   const counters = document.querySelectorAll("[data-count]");
   if (counters.length && !prefersReducedMotion) {
     counters.forEach(function (el) {
@@ -334,7 +630,7 @@
     });
   }
 
-  /* 5. Scroll Reveal (IntersectionObserver) */
+  /* 7. Scroll Reveal (IntersectionObserver) */
   const revealItems = document.querySelectorAll(".reveal");
   if (revealItems.length) {
     revealItems.forEach(function (el, idx) {
@@ -364,7 +660,7 @@
     }
   }
 
-  /* 6. Mobile Nav */
+  /* 8. Mobile Nav */
   const navToggle = document.querySelector(".nav-toggle");
   const mainNav = document.getElementById("main-nav");
   if (navToggle && mainNav) {
@@ -381,32 +677,86 @@
     });
   }
 
-  /* 7. Project Filters */
-  const filterButtons = document.querySelectorAll(".filter-btn");
-  const cards = document.querySelectorAll(".project-card");
+  /* 9. Sliding Pill Filters & Smooth Card Filtering */
+  const filterBar = document.querySelector(".filter-bar");
+  const filterPill = document.getElementById("filter-pill-bg");
+  const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
+  const cards = Array.from(document.querySelectorAll(".project-card"));
 
+  function moveFilterPill(btn) {
+    if (!filterBar || !filterPill || !btn) {
+      return;
+    }
+    filterPill.style.width = btn.offsetWidth + "px";
+    filterPill.style.height = btn.offsetHeight + "px";
+    filterPill.style.transform =
+      "translate3d(" + btn.offsetLeft + "px, " + btn.offsetTop + "px, 0)";
+    filterPill.classList.add("is-ready");
+  }
+
+  const activeFilterBtn = filterButtons.find(function (b) {
+    return b.classList.contains("is-active");
+  });
+  if (activeFilterBtn) {
+    moveFilterPill(activeFilterBtn);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        const currentActive = filterButtons.find(function (b) {
+          return b.classList.contains("is-active");
+        });
+        if (currentActive) { moveFilterPill(currentActive); }
+      });
+    }
+    window.addEventListener("resize", function () {
+      const currentActive = filterButtons.find(function (b) {
+        return b.classList.contains("is-active");
+      });
+      if (currentActive) { moveFilterPill(currentActive); }
+    }, { passive: true });
+  }
+
+  let filterTimer = null;
   filterButtons.forEach(function (btn) {
     btn.addEventListener("click", function () {
       const target = btn.getAttribute("data-filter");
       filterButtons.forEach(function (b) {
         b.classList.toggle("is-active", b === btn);
       });
+      moveFilterPill(btn);
 
-      cards.forEach(function (card) {
-        const cats = (card.getAttribute("data-categories") || "").split(/\s+/);
-        const visible = target === "all" || cats.includes(target);
-        card.classList.toggle("is-hidden", !visible);
-        if (visible && !prefersReducedMotion) {
-          card.classList.remove("is-entering");
-          void card.offsetWidth;
-          card.classList.add("is-entering");
-          card.classList.add("is-visible");
-        }
-      });
+      if (filterTimer) { clearTimeout(filterTimer); }
+
+      const applyVisibility = function () {
+        cards.forEach(function (card) {
+          const cats = (card.getAttribute("data-categories") || "").split(/\s+/);
+          const visible = target === "all" || cats.includes(target);
+          card.classList.remove("is-leaving");
+          card.classList.toggle("is-hidden", !visible);
+          if (visible) {
+            card.classList.add("is-visible");
+            if (!prefersReducedMotion) {
+              card.classList.remove("is-entering");
+              void card.offsetWidth;
+              card.classList.add("is-entering");
+            }
+          }
+        });
+      };
+
+      if (prefersReducedMotion) {
+        applyVisibility();
+      } else {
+        cards.forEach(function (card) {
+          if (!card.classList.contains("is-hidden")) {
+            card.classList.add("is-leaving");
+          }
+        });
+        filterTimer = setTimeout(applyVisibility, 110);
+      }
     });
   });
 
-  /* 8. Modal Dialog */
+  /* 10. Modal Dialog */
   const modal = document.getElementById("project-modal");
   const modalClose = document.getElementById("modal-close");
   const modalStatus = document.getElementById("modal-status");
@@ -531,7 +881,7 @@
     }
   });
 
-  /* 9. Copy Contacts + Toast */
+  /* 11. Copy Contacts + Toast */
   const toastEl = document.getElementById("copy-toast");
   let toastTimer = null;
 

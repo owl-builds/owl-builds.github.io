@@ -14,23 +14,25 @@
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
   <div class="bg-canvas" aria-hidden="true">
-    <div class="bg-grid"></div>
+    <canvas class="bg-grid-canvas" id="bg-grid-canvas"></canvas>
     <div class="ambient-orb orb-cyan"></div>
     <div class="ambient-orb orb-emerald"></div>
     <div class="ambient-orb orb-indigo"></div>
   </div>
 
-  <header class="site-header">
+  <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="На главную">
         <span class="brand-badge" aria-hidden="true">
           <svg viewBox="0 0 36 36" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M8 9L13 13H23L28 9L27 21C27 26.2 22.8 30 18 30C13.2 30 9 26.2 9 21L8 9Z"></path>
-            <circle cx="13.8" cy="18.2" r="2.6" stroke="#38bdf8"></circle>
-            <circle cx="22.2" cy="18.2" r="2.6" stroke="#10b981"></circle>
-            <circle cx="13.8" cy="18.2" r="0.8" fill="#38bdf8" stroke="none"></circle>
-            <circle cx="22.2" cy="18.2" r="0.8" fill="#10b981" stroke="none"></circle>
-            <path d="M16.4 22.4L18 24.8L19.6 22.4Z" fill="currentColor" stroke="none"></path>
+            <g class="owl-eyes" id="owl-eyes">
+              <circle cx="13.8" cy="18.2" r="2.7" stroke="#38bdf8"></circle>
+              <circle cx="22.2" cy="18.2" r="2.7" stroke="#10b981"></circle>
+              <circle id="owl-pupil-left" cx="13.8" cy="18.2" r="0.95" fill="#38bdf8" stroke="none"></circle>
+              <circle id="owl-pupil-right" cx="22.2" cy="18.2" r="0.95" fill="#10b981" stroke="none"></circle>
+            </g>
+            <path d="M16.4 22.6L18 25L19.6 22.6Z" fill="currentColor" stroke="none"></path>
           </svg>
         </span>
         <span class="brand-text">
@@ -48,10 +50,10 @@
       </button>
 
       <nav id="main-nav" class="main-nav" aria-label="Основная навигация">
-        <a href="#projects">Проекты</a>
-        <a href="#stack">Стек</a>
-        <a href="#process">Подход</a>
-        <a href="#contacts">Контакты</a>
+        <a href="#projects" data-nav-target="projects">Проекты</a>
+        <a href="#stack" data-nav-target="stack">Стек</a>
+        <a href="#process" data-nav-target="process">Подход</a>
+        <a href="#contacts" data-nav-target="contacts">Контакты</a>
         <a href="https://github.com/owl-builds" target="_blank" rel="noopener noreferrer" class="nav-cta">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
             <path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.25 10.25 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"></path>
@@ -66,20 +68,20 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="status-pill">
+          <div class="status-pill hero-stagger" style="--stagger: 0">
             <span class="dot" aria-hidden="true"></span>
             Открыт к удалённой работе · UTC+5 (МСК+2)
           </div>
-          <h1>
+          <h1 class="hero-stagger" style="--stagger: 1">
             Автоматизация рутины,
             <span class="text-gradient">прикладные Python-сервисы</span>
             и AI-пайплайны
           </h1>
-          <p class="hero-lead">
+          <p class="hero-lead hero-stagger" style="--stagger: 2">
             Около 3 лет практики в ИТ-инфраструктуре и сопровождении корпоративных систем. Проектирую, собираю и довожу до стабильной работы веб-шлюзы на FastAPI, конвертеры XML/CommerceML, десктопные утилиты и локальные медиа-конвейеры.
           </p>
 
-          <div class="hero-tags" aria-label="Ключевые направления">
+          <div class="hero-tags hero-stagger" style="--stagger: 3" aria-label="Ключевые направления">
             <span class="chip">Python · FastAPI</span>
             <span class="chip">LLM · Pydantic v2</span>
             <span class="chip">XML · CommerceML</span>
@@ -87,7 +89,7 @@
             <span class="chip">Windows · Alt Linux</span>
           </div>
 
-          <div class="hero-actions">
+          <div class="hero-actions hero-stagger" style="--stagger: 4">
             <a class="btn btn-primary" href="#projects">Смотреть 8 проектов</a>
             <a class="btn btn-secondary" href="https://github.com/owl-builds" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
@@ -98,7 +100,7 @@
             <a class="btn btn-ghost" href="#contacts">Связаться</a>
           </div>
 
-          <div class="metrics-strip">
+          <div class="metrics-strip hero-stagger" style="--stagger: 5">
             <div class="metric-card">
               <strong data-count="3" data-prefix="~" data-suffix=" года">~3 года</strong>
               <span>практики в ИТ и сопровождении (НОДКПНД)</span>
@@ -118,7 +120,8 @@
           </div>
         </div>
 
-        <aside class="hero-monitor spotlight-card" aria-label="Монитор пайплайнов и архитектура">
+        <aside class="hero-monitor spotlight-card hero-stagger" style="--stagger: 3" aria-label="Монитор пайплайнов и архитектура">
+          <span class="border-beam" aria-hidden="true"></span>
           <div class="terminal-window">
             <div class="terminal-bar">
               <div class="terminal-dots" aria-hidden="true">
@@ -130,10 +133,17 @@
                 LIVE
               </span>
             </div>
+            <div class="terminal-tabs" role="tablist" aria-label="Выбор лога проекта">
+              <button class="t-tab is-active" type="button" role="tab" aria-selected="true" data-tab="0">1c-bridge</button>
+              <button class="t-tab" type="button" role="tab" aria-selected="false" data-tab="1">feed-forge</button>
+              <button class="t-tab" type="button" role="tab" aria-selected="false" data-tab="2">contentforge</button>
+              <button class="t-tab" type="button" role="tab" aria-selected="false" data-tab="3">tourscout</button>
+            </div>
             <div class="terminal-body" id="hero-terminal" aria-live="polite">
               <div class="terminal-lines" id="terminal-output">
-                <div class="t-line"><span class="t-prompt">$</span> <span class="t-cmd">feed-forge --stress 5000 --format both</span></div>
-                <div class="t-line"><span class="t-ok">OK</span> <span class="t-muted">7.7s · 20.18 MB · 3 100 Avito / 3 550 Kaspi (0 err)</span></div>
+                <div class="t-line"><span class="t-prompt">$</span> <span class="t-cmd">invoice-1c-bridge parse samples/03_invoice_supplier.pdf</span></div>
+                <div class="t-line"><span class="t-ok">VALID</span> <span class="t-muted">Pydantic v2 ИНН/БИН OK -> CommerceML 2.08 XML</span></div>
+                <div class="t-line"><span class="t-cyan">DONE</span> <span class="t-muted">SQLite audit #42 · pytest 18/18 passed</span></div>
               </div>
               <span class="terminal-cursor" aria-hidden="true"></span>
             </div>
@@ -141,8 +151,8 @@
 
           <div class="hero-flow" aria-label="Сквозная архитектура пайплайна">
             <div class="flow-caption">
-              <span>PIPELINE_TOPOLOGY</span>
-              <span class="flow-status">Deterministic + Fallbacks</span>
+              <span>Архитектура</span>
+              <span class="flow-status">Фолбэки и валидация</span>
             </div>
             <svg viewBox="0 0 440 104" class="arch-svg" role="img" aria-label="Схема: Вход (XLSX, PDF, RSS) -> Ядро (FastAPI, LLM) -> QA Gate (Pydantic, lxml) -> Выход (XML, 1C, MP4)">
               <rect x="4" y="16" width="92" height="62" rx="10" fill="#0d121d" stroke="#243044"></rect>
@@ -181,7 +191,7 @@
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <span class="eyebrow">Bento Showcase</span>
+            <span class="eyebrow">Кейсы</span>
             <h2>Реализованные проекты</h2>
           </div>
           <p class="section-sub">
@@ -190,6 +200,7 @@
         </div>
 
         <div class="filter-bar reveal" role="toolbar" aria-label="Фильтр проектов">
+          <span class="filter-pill-bg" id="filter-pill-bg" aria-hidden="true"></span>
           <button class="filter-btn is-active" type="button" data-filter="all">
             Все <span class="count" id="count-all">8</span>
           </button>
@@ -207,10 +218,11 @@
         <div class="projects-grid" id="projects-grid">
           <!-- 4 главных проекта -->
           <article class="project-card project-card--featured spotlight-card reveal" data-id="invoice_1c_bridge" data-categories="automation python ai-video">
+            <span class="border-beam" aria-hidden="true"></span>
             <div class="card-top">
               <div class="card-badges">
                 <span class="badge badge-featured">Flagship</span>
-                <span class="badge badge-ready">Open Source</span>
+                <span class="badge badge-ready">Public Repo</span>
               </div>
               <span class="mono-dim">18 pytest</span>
             </div>
@@ -223,8 +235,8 @@
                 <span>commerceml_2.08.xml</span>
                 <span class="status-ok">Pydantic v2 OK · 18/18 PASS</span>
               </div>
-              <pre><code>&lt;Документ&gt;&lt;ИНН&gt;7707083893&lt;/ИНН&gt;
-  &lt;Сумма&gt;210000.00&lt;/Сумма&gt;&lt;Статус&gt;VALID&lt;/Статус&gt;&lt;/Документ&gt;</code></pre>
+              <pre><code><span class="xml-p">&lt;</span><span class="xml-tag">Документ</span><span class="xml-p">&gt;&lt;</span><span class="xml-tag">ИНН</span><span class="xml-p">&gt;</span><span class="xml-val">7707083893</span><span class="xml-p">&lt;/</span><span class="xml-tag">ИНН</span><span class="xml-p">&gt;</span>
+  <span class="xml-p">&lt;</span><span class="xml-tag">Сумма</span><span class="xml-p">&gt;</span><span class="xml-val">210000.00</span><span class="xml-p">&lt;/</span><span class="xml-tag">Сумма</span><span class="xml-p">&gt;&lt;</span><span class="xml-tag">Статус</span><span class="xml-p">&gt;</span><span class="xml-valid">VALID</span><span class="xml-p">&lt;/</span><span class="xml-tag">Статус</span><span class="xml-p">&gt;&lt;/</span><span class="xml-tag">Документ</span><span class="xml-p">&gt;</span></code></pre>
             </div>
             <ul class="card-metrics">
               <li>Контроль ИНН/БИН и арифметики строк, экспорт 1С XML + аудит SQLite</li>
@@ -245,10 +257,11 @@
           </article>
 
           <article class="project-card project-card--featured spotlight-card reveal" data-id="feedforge" data-categories="automation python">
+            <span class="border-beam beam-d1" aria-hidden="true"></span>
             <div class="card-top">
               <div class="card-badges">
                 <span class="badge badge-featured">Flagship</span>
-                <span class="badge badge-ready">Open Source</span>
+                <span class="badge badge-ready">Public Repo</span>
               </div>
               <span class="mono-dim">19 pytest</span>
             </div>
@@ -264,12 +277,12 @@
               <div class="bench-bars">
                 <div class="bench-row">
                   <span>Avito v3</span>
-                  <div class="bench-track"><div class="bench-fill" style="width: 82%"></div></div>
+                  <div class="bench-track"><div class="bench-fill" style="--target-w: 82%"></div></div>
                   <span class="bench-val">3 100</span>
                 </div>
                 <div class="bench-row">
                   <span>Kaspi</span>
-                  <div class="bench-track"><div class="bench-fill bench-fill-green" style="width: 94%"></div></div>
+                  <div class="bench-track"><div class="bench-fill bench-fill-green" style="--target-w: 94%"></div></div>
                   <span class="bench-val">3 550</span>
                 </div>
               </div>
@@ -293,6 +306,7 @@
           </article>
 
           <article class="project-card project-card--featured spotlight-card reveal" data-id="contentforge" data-categories="ai-video automation python">
+            <span class="border-beam beam-d2" aria-hidden="true"></span>
             <div class="card-top">
               <div class="card-badges">
                 <span class="badge badge-featured">Flagship</span>
@@ -310,13 +324,13 @@
                 <span class="status-ok">QA GATE PASS</span>
               </div>
               <div class="pipe-steps">
-                <span class="pipe-node done">Radar</span>
+                <span class="pipe-node pipe-wave-0">Radar</span>
                 <span class="pipe-sep">-></span>
-                <span class="pipe-node done">LLM + TTS</span>
+                <span class="pipe-node pipe-wave-1">LLM + TTS</span>
                 <span class="pipe-sep">-></span>
-                <span class="pipe-node done">66/66 ASS</span>
+                <span class="pipe-node pipe-wave-2">66/66 ASS</span>
                 <span class="pipe-sep">-></span>
-                <span class="pipe-node active">MP4 OK</span>
+                <span class="pipe-node pipe-wave-3">MP4 OK</span>
               </div>
             </div>
             <ul class="card-metrics">
@@ -333,10 +347,11 @@
           </article>
 
           <article class="project-card project-card--featured spotlight-card reveal" data-id="tourscout" data-categories="ai-video python automation">
+            <span class="border-beam beam-d3" aria-hidden="true"></span>
             <div class="card-top">
               <div class="card-badges">
                 <span class="badge badge-featured">Flagship</span>
-                <span class="badge badge-ready">Open Source</span>
+                <span class="badge badge-ready">Public Repo</span>
               </div>
               <span class="mono-dim">18 файлов</span>
             </div>
@@ -347,11 +362,17 @@
             <div class="card-widget widget-stream" aria-hidden="true">
               <div class="widget-head">
                 <span>Serper -> Tavily -> DDG</span>
-                <span class="status-cyan">SSE Stream</span>
+                <span class="status-cyan sse-pill"><span class="sse-dot"></span>SSE Stream</span>
               </div>
-              <div class="stream-line">
-                <span class="t-ok">event: card</span>
-                <span>{"match": 94, "whisper": "ok", "checks": 4}</span>
+              <div class="stream-viewport">
+                <div class="stream-line stream-sample-a">
+                  <span class="t-ok">event: card</span>
+                  <span>{"match": 94, "whisper": "ok", "checks": 4}</span>
+                </div>
+                <div class="stream-line stream-sample-b">
+                  <span class="t-cyan">event: check</span>
+                  <span>{"beach_m": 120, "llm": "gemini", "fx": "RUB"}</span>
+                </div>
               </div>
             </div>
             <ul class="card-metrics">
@@ -464,18 +485,18 @@
             </p>
             <div class="card-widget widget-wave" aria-hidden="true">
               <div class="wave-bars">
-                <span style="height: 28%"></span>
-                <span style="height: 44%"></span>
-                <span style="height: 86%" class="peak"></span>
-                <span style="height: 52%"></span>
-                <span style="height: 32%"></span>
-                <span style="height: 92%" class="peak"></span>
-                <span style="height: 68%"></span>
-                <span style="height: 36%"></span>
-                <span style="height: 78%" class="peak"></span>
-                <span style="height: 46%"></span>
-                <span style="height: 30%"></span>
-                <span style="height: 58%"></span>
+                <span style="height: 28%; --bar-delay: 0s"></span>
+                <span style="height: 44%; --bar-delay: 0.08s"></span>
+                <span style="height: 86%; --bar-delay: 0.16s" class="peak"></span>
+                <span style="height: 52%; --bar-delay: 0.24s"></span>
+                <span style="height: 32%; --bar-delay: 0.32s"></span>
+                <span style="height: 92%; --bar-delay: 0.4s" class="peak"></span>
+                <span style="height: 68%; --bar-delay: 0.48s"></span>
+                <span style="height: 36%; --bar-delay: 0.56s"></span>
+                <span style="height: 78%; --bar-delay: 0.64s" class="peak"></span>
+                <span style="height: 46%; --bar-delay: 0.72s"></span>
+                <span style="height: 30%; --bar-delay: 0.8s"></span>
+                <span style="height: 58%; --bar-delay: 0.88s"></span>
               </div>
               <span class="wave-meta">ffprobe OK · Stage 2/4</span>
             </div>
