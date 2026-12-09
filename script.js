@@ -164,23 +164,74 @@
   const hasFinePointer =
     window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  /* 1. Interactive Canvas Dot Grid */
+  /* Toast Helper */
+  const toastEl = document.getElementById("copy-toast");
+  let toastTimer = null;
+
+  function showToast(message) {
+    if (!toastEl) {
+      return;
+    }
+    toastEl.textContent = message;
+    toastEl.hidden = false;
+    window.requestAnimationFrame(function () {
+      toastEl.classList.add("is-visible");
+    });
+    if (toastTimer) {
+      clearTimeout(toastTimer);
+    }
+    toastTimer = setTimeout(function () {
+      toastEl.classList.remove("is-visible");
+      setTimeout(function () {
+        if (!toastEl.classList.contains("is-visible")) {
+          toastEl.hidden = true;
+        }
+      }, 200);
+    }, 2200);
+  }
+
+  function toggleOverdrive(forceState) {
+    const next = typeof forceState === "boolean" ? forceState : !document.body.classList.contains("overdrive");
+    document.body.classList.toggle("overdrive", next);
+    showToast(next ? "Neon Overdrive: ВКЛ" : "Neon Overdrive: ВЫКЛ");
+    return next;
+  }
+
+  /* 1. Interactive Constellation / Neural Graph Canvas */
   const bgCanvas = document.getElementById("bg-grid-canvas");
   if (bgCanvas && bgCanvas.getContext) {
     const ctx = bgCanvas.getContext("2d");
-    const spacing = 24;
-    const radius = 160;
-    const radiusSq = radius * radius;
+    const PALETTE = [
+      [56, 189, 248],
+      [16, 185, 129],
+      [129, 140, 248]
+    ];
     let width = 0;
     let height = 0;
     let dpr = 1;
+    let nodes = [];
     let pointerX = -9999;
     let pointerY = -9999;
-    let smoothX = -9999;
-    let smoothY = -9999;
-    let gridRaf = 0;
+    let graphRaf = 0;
 
-    function resizeGrid() {
+    function createNodes() {
+      const count = width >= 768 ? 72 : 30;
+      nodes = [];
+      for (let i = 0; i < count; i += 1) {
+        const c = PALETTE[i % PALETTE.length];
+        nodes.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.42,
+          vy: (Math.random() - 0.5) * 0.42,
+          r: 1.4 + Math.random() * 1.4,
+          color: c
+        });
+      }
+    }
+
+    function resizeGraph() {
+      const prevW = width;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = window.innerWidth;
       height = window.innerHeight;
@@ -189,102 +240,142 @@
       bgCanvas.style.width = width + "px";
       bgCanvas.style.height = height + "px";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      drawGrid();
+      if (!nodes.length || Math.abs(prevW - width) > 160) {
+        createNodes();
+      }
+      if (prefersReducedMotion) {
+        drawGraph(false);
+      }
     }
 
-    function drawGrid() {
+    function drawGraph(stepMotion) {
       ctx.clearRect(0, 0, width, height);
-      const centerX = width * 0.5;
-      const centerY = height * 0.28;
-      const maxFadeDist = Math.max(width, height) * 0.72;
-      const interactive = hasFinePointer && !prefersReducedMotion && smoothX > -1000;
+      const isOverdrive = document.body.classList.contains("overdrive");
+      const linkDist = (width >= 768 ? 138 : 110) + (isOverdrive ? 22 : 0);
+      const linkDistSq = linkDist * linkDist;
+      const cursorRadius = 200;
+      const cursorRadiusSq = cursorRadius * cursorRadius;
+      const activePointer = hasFinePointer && !prefersReducedMotion && pointerX > -1000;
 
-      for (let y = spacing * 0.5; y < height; y += spacing) {
-        for (let x = spacing * 0.5; x < width; x += spacing) {
-          const cdx = x - centerX;
-          const cdy = y - centerY;
-          const vignette = Math.max(0.18, 1 - Math.hypot(cdx, cdy) / maxFadeDist);
-          let alpha = 0.14 * vignette;
-          let dotSize = 1;
-          let r = 148;
-          let g = 163;
-          let b = 184;
+      if (activePointer) {
+        const glow = ctx.createRadialGradient(pointerX, pointerY, 0, pointerX, pointerY, cursorRadius);
+        glow.addColorStop(0, isOverdrive ? "rgba(56, 189, 248, 0.2)" : "rgba(56, 189, 248, 0.12)");
+        glow.addColorStop(0.55, "rgba(16, 185, 129, 0.05)");
+        glow.addColorStop(1, "rgba(6, 9, 17, 0)");
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(pointerX, pointerY, cursorRadius, 0, Math.PI * 2);
+        ctx.fill();
+      }
 
-          if (interactive) {
-            const dx = x - smoothX;
-            const dy = y - smoothY;
-            const distSq = dx * dx + dy * dy;
-            if (distSq < radiusSq) {
-              const t = 1 - Math.sqrt(distSq) / radius;
-              const smoothT = t * t;
-              alpha = Math.min(0.82, alpha + smoothT * 0.62);
-              dotSize = 1 + smoothT * 1.15;
-              const mix = (x + y) % 48 === 0 ? 1 : 0;
-              r = mix ? 16 : 56;
-              g = mix ? 185 : 189;
-              b = mix ? 129 : 248;
-
-              if (smoothT > 0.28) {
-                ctx.fillStyle = "rgba(" + r + "," + g + "," + b + "," + (smoothT * 0.15).toFixed(3) + ")";
-                ctx.beginPath();
-                ctx.arc(x, y, dotSize * 2.5, 0, Math.PI * 2);
-                ctx.fill();
-              }
+      if (stepMotion) {
+        for (let i = 0; i < nodes.length; i += 1) {
+          const n = nodes[i];
+          if (activePointer) {
+            const dx = pointerX - n.x;
+            const dy = pointerY - n.y;
+            const dSq = dx * dx + dy * dy;
+            if (dSq > 16 && dSq < cursorRadiusSq) {
+              const pull = (1 - Math.sqrt(dSq) / cursorRadius) * 0.018;
+              n.x += dx * pull;
+              n.y += dy * pull;
             }
           }
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < 0 || n.x > width) { n.vx *= -1; n.x = Math.max(0, Math.min(width, n.x)); }
+          if (n.y < 0 || n.y > height) { n.vy *= -1; n.y = Math.max(0, Math.min(height, n.y)); }
+        }
+      }
 
-          ctx.fillStyle = "rgba(" + r + "," + g + "," + b + "," + alpha.toFixed(3) + ")";
+      ctx.lineWidth = 1;
+      for (let i = 0; i < nodes.length; i += 1) {
+        const a = nodes[i];
+        for (let j = i + 1; j < nodes.length; j += 1) {
+          const b = nodes[j];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const dSq = dx * dx + dy * dy;
+          if (dSq < linkDistSq) {
+            const t = 1 - Math.sqrt(dSq) / linkDist;
+            const alpha = t * (isOverdrive ? 0.36 : 0.24);
+            ctx.strokeStyle =
+              "rgba(" + a.color[0] + "," + a.color[1] + "," + a.color[2] + "," + alpha.toFixed(3) + ")";
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      for (let i = 0; i < nodes.length; i += 1) {
+        const n = nodes[i];
+        let boost = 0;
+        if (activePointer) {
+          const dx = pointerX - n.x;
+          const dy = pointerY - n.y;
+          const dSq = dx * dx + dy * dy;
+          if (dSq < cursorRadiusSq) {
+            boost = 1 - Math.sqrt(dSq) / cursorRadius;
+            const lineAlpha = boost * (isOverdrive ? 0.62 : 0.44);
+            ctx.strokeStyle = "rgba(56, 189, 248," + lineAlpha.toFixed(3) + ")";
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(pointerX, pointerY);
+            ctx.stroke();
+          }
+        }
+
+        const nodeAlpha = (isOverdrive ? 0.55 : 0.4) + boost * 0.55;
+        const radius = n.r + boost * 1.4;
+        if (boost > 0.2) {
+          ctx.fillStyle = "rgba(56, 189, 248," + (boost * 0.24).toFixed(3) + ")";
           ctx.beginPath();
-          ctx.arc(x, y, dotSize, 0, Math.PI * 2);
+          ctx.arc(n.x, n.y, radius * 2.3, 0, Math.PI * 2);
           ctx.fill();
         }
+        ctx.fillStyle =
+          "rgba(" + n.color[0] + "," + n.color[1] + "," + n.color[2] + "," + Math.min(1, nodeAlpha).toFixed(3) + ")";
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, radius, 0, Math.PI * 2);
+        ctx.fill();
       }
     }
 
-    function tickGrid() {
-      gridRaf = 0;
-      if (document.hidden) {
+    function loopGraph() {
+      graphRaf = 0;
+      if (document.hidden || prefersReducedMotion) {
         return;
       }
-      if (pointerX < -1000) {
-        smoothX = -9999;
-        smoothY = -9999;
-        drawGrid();
-        return;
-      }
-      if (smoothX < -1000) {
-        smoothX = pointerX;
-        smoothY = pointerY;
-      } else {
-        smoothX += (pointerX - smoothX) * 0.22;
-        smoothY += (pointerY - smoothY) * 0.22;
-      }
-      drawGrid();
-      if (Math.abs(pointerX - smoothX) > 0.4 || Math.abs(pointerY - smoothY) > 0.4) {
-        gridRaf = window.requestAnimationFrame(tickGrid);
-      }
+      drawGraph(true);
+      graphRaf = window.requestAnimationFrame(loopGraph);
     }
 
     if (hasFinePointer && !prefersReducedMotion) {
       window.addEventListener("pointermove", function (event) {
         pointerX = event.clientX;
         pointerY = event.clientY;
-        if (!gridRaf && !document.hidden) {
-          gridRaf = window.requestAnimationFrame(tickGrid);
-        }
       }, { passive: true });
-
       document.addEventListener("pointerleave", function () {
         pointerX = -9999;
         pointerY = -9999;
-        if (!gridRaf && !document.hidden) {
-          gridRaf = window.requestAnimationFrame(tickGrid);
-        }
       });
     }
 
-    window.addEventListener("resize", resizeGrid, { passive: true });
-    resizeGrid();
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden && !prefersReducedMotion && !graphRaf) {
+        graphRaf = window.requestAnimationFrame(loopGraph);
+      }
+    });
+
+    window.addEventListener("resize", resizeGraph, { passive: true });
+    resizeGraph();
+    if (!prefersReducedMotion) {
+      graphRaf = window.requestAnimationFrame(loopGraph);
+    } else {
+      drawGraph(false);
+    }
   }
 
   /* 2. Live SVG Owl Logo (Pupil tracking + Blinking) */
@@ -304,12 +395,12 @@
       if (document.hidden) {
         return;
       }
-      curPx += (targetPx - curPx) * 0.16;
-      curPy += (targetPy - curPy) * 0.16;
-      pupilLeft.setAttribute("cx", (13.8 + curPx).toFixed(2));
-      pupilLeft.setAttribute("cy", (18.2 + curPy).toFixed(2));
-      pupilRight.setAttribute("cx", (22.2 + curPx).toFixed(2));
-      pupilRight.setAttribute("cy", (18.2 + curPy).toFixed(2));
+      curPx += (targetPx - curPx) * 0.18;
+      curPy += (targetPy - curPy) * 0.18;
+      pupilLeft.setAttribute("cx", (13.4 + curPx).toFixed(2));
+      pupilLeft.setAttribute("cy", (18.6 + curPy).toFixed(2));
+      pupilRight.setAttribute("cx", (22.6 + curPx).toFixed(2));
+      pupilRight.setAttribute("cy", (18.6 + curPy).toFixed(2));
 
       if (Math.abs(targetPx - curPx) > 0.02 || Math.abs(targetPy - curPy) > 0.02) {
         owlRaf = window.requestAnimationFrame(tickOwl);
@@ -322,8 +413,8 @@
         const cx = rect.left + rect.width * 0.5;
         const cy = rect.top + rect.height * 0.5;
         const angle = Math.atan2(event.clientY - cy, event.clientX - cx);
-        const dist = Math.min(1, Math.hypot(event.clientX - cx, event.clientY - cy) / 260);
-        const maxShift = 1.35 * dist;
+        const dist = Math.min(1, Math.hypot(event.clientX - cx, event.clientY - cy) / 240);
+        const maxShift = 1.8 * dist;
         targetPx = Math.cos(angle) * maxShift;
         targetPy = Math.sin(angle) * maxShift;
         if (!owlRaf && !document.hidden) {
@@ -333,7 +424,7 @@
     }
 
     function scheduleBlink() {
-      const delay = 5000 + Math.floor(Math.random() * 2200);
+      const delay = 4500 + Math.floor(Math.random() * 2000);
       setTimeout(function () {
         if (!document.hidden) {
           owlEyes.classList.add("is-blinking");
@@ -401,7 +492,7 @@
   }, { passive: true });
   updateOnScroll();
 
-  /* 4. Spotlight, Micro-3D Tilt & Magnetic Buttons */
+  /* 4. Spotlight, 6deg 3D Foil Tilt, Specular Glare & Magnetic Buttons */
   if (hasFinePointer && !prefersReducedMotion) {
     document.querySelectorAll(".spotlight-card").forEach(function (card) {
       const isFeatured = card.classList.contains("project-card--featured");
@@ -413,12 +504,14 @@
         card.style.setProperty("--y", (py * 100).toFixed(1) + "%");
 
         if (isFeatured) {
-          const rx = ((0.5 - py) * 5.2).toFixed(2);
-          const ry = ((px - 0.5) * 5.2).toFixed(2);
+          const rx = ((0.5 - py) * 12).toFixed(2);
+          const ry = ((px - 0.5) * 12).toFixed(2);
+          const angle = (110 + (px - 0.5) * 55).toFixed(1);
           card.classList.add("is-tilting");
           card.style.setProperty("--rx", rx + "deg");
           card.style.setProperty("--ry", ry + "deg");
-          card.style.setProperty("--ty", "-2px");
+          card.style.setProperty("--ty", "-3px");
+          card.style.setProperty("--g-angle", angle + "deg");
         }
       }, { passive: true });
 
@@ -432,7 +525,7 @@
       }
     });
 
-    document.querySelectorAll(".btn-primary, .nav-cta").forEach(function (btn) {
+    document.querySelectorAll(".btn-primary, .nav-cta, .cmdk-trigger").forEach(function (btn) {
       btn.addEventListener("pointermove", function (event) {
         const rect = btn.getBoundingClientRect();
         const dx = (event.clientX - (rect.left + rect.width * 0.5)) / (rect.width * 0.5);
@@ -450,55 +543,23 @@
     });
   }
 
-  /* 5. Interactive Hero Terminal with 4 Clickable Tabs */
+  /* 5. Real Interactive Hero Console */
   const terminalOutput = document.getElementById("terminal-output");
-  const terminalTabs = Array.from(document.querySelectorAll(".t-tab"));
-  if (terminalOutput && terminalTabs.length) {
-    const scenarios = [
-      {
-        cmd: "invoice-1c-bridge parse samples/03_invoice_supplier.pdf",
-        lines: [
-          { tag: "VALID", tagClass: "t-ok", text: "Pydantic v2 ИНН/БИН OK -> CommerceML 2.08 XML" },
-          { tag: "DONE", tagClass: "t-cyan", text: "SQLite audit #42 · Telegram dry_run · pytest 18/18" }
-        ]
-      },
-      {
-        cmd: "feed-forge --stress 5000 --format both",
-        lines: [
-          { tag: "OK", tagClass: "t-ok", text: "7.7s · 20.18 MB RAM · lxml recover=False" },
-          { tag: "XML", tagClass: "t-cyan", text: "3 100 Avito v3 / 3 550 Kaspi (0 errors) · pytest 19/19" }
-        ]
-      },
-      {
-        cmd: "contentforge render --project 30 --target 9:16",
-        lines: [
-          { tag: "PASS", tagClass: "t-ok", text: "Render #103 · 29.7s · 66/66 ASS whisper verified" },
-          { tag: "QA", tagClass: "t-cyan", text: "13 2K clips round-robin · 0 scene repeats" }
-        ]
-      },
-      {
-        cmd: "tourscout-v2 stream --fallback serper,tavily,ddg",
-        lines: [
-          { tag: "SSE", tagClass: "t-cyan", text: "Semaphore(4) fact-check wave 1/2 streaming" },
-          { tag: "OK", tagClass: "t-ok", text: "Groq Whisper + json_repair · 94% match score" }
-        ]
-      }
-    ];
+  const terminalBody = document.getElementById("hero-terminal");
+  const terminalForm = document.getElementById("terminal-form");
+  const terminalInput = document.getElementById("terminal-input");
+  const terminalChips = Array.from(document.querySelectorAll(".t-chip"));
 
-    let activeTab = 0;
-    let runToken = 0;
-    let typeTimer = null;
-    let cycleTimer = null;
+  if (terminalOutput && terminalBody) {
+    const cmdHistory = [];
+    let historyPos = 0;
+    let printToken = 0;
 
-    function setActiveTabUI(idx) {
-      terminalTabs.forEach(function (tab, i) {
-        const active = i === idx;
-        tab.classList.toggle("is-active", active);
-        tab.setAttribute("aria-selected", String(active));
-      });
+    function scrollTerminalBottom() {
+      terminalBody.scrollTop = terminalBody.scrollHeight;
     }
 
-    function createCmdLine(text) {
+    function appendPromptLine(cmdText) {
       const row = document.createElement("div");
       row.className = "t-line";
       const p = document.createElement("span");
@@ -506,131 +567,356 @@
       p.textContent = "$ ";
       const c = document.createElement("span");
       c.className = "t-cmd";
-      c.textContent = text;
+      c.textContent = cmdText;
       row.appendChild(p);
       row.appendChild(c);
-      return row;
+      terminalOutput.appendChild(row);
+      scrollTerminalBottom();
     }
 
-    function createOutLine(line) {
+    function appendOutputLine(tag, tagClass, text) {
       const row = document.createElement("div");
       row.className = "t-line";
-      const t = document.createElement("span");
-      t.className = line.tagClass;
-      t.textContent = line.tag + " ";
+      if (tag) {
+        const t = document.createElement("span");
+        t.className = tagClass || "t-ok";
+        t.textContent = tag + " ";
+        row.appendChild(t);
+      }
       const m = document.createElement("span");
       m.className = "t-muted";
-      m.textContent = line.text;
-      row.appendChild(t);
+      m.textContent = text;
       row.appendChild(m);
-      return row;
+      terminalOutput.appendChild(row);
+      scrollTerminalBottom();
     }
 
-    function renderInstant(idx) {
-      const sc = scenarios[idx];
-      setActiveTabUI(idx);
-      terminalOutput.innerHTML = "";
-      terminalOutput.appendChild(createCmdLine(sc.cmd));
-      sc.lines.forEach(function (ln) {
-        terminalOutput.appendChild(createOutLine(ln));
-      });
+    function appendAsciiOwl() {
+      const pre = document.createElement("pre");
+      pre.className = "t-ascii";
+      pre.textContent =
+        "  ,___,\n" +
+        "  (O,O)   owl-builds :: Artem Efimenko\n" +
+        "  (   )   Python · FastAPI · AI Pipelines\n" +
+        "  -\"-\"-";
+      terminalOutput.appendChild(pre);
+      scrollTerminalBottom();
     }
 
-    function playScenario(idx, autoAdvance) {
-      activeTab = idx;
-      runToken += 1;
-      const token = runToken;
-      if (typeTimer) { clearTimeout(typeTimer); }
-      if (cycleTimer) { clearTimeout(cycleTimer); }
-
+    function streamLines(lines) {
+      printToken += 1;
+      const myToken = printToken;
       if (prefersReducedMotion) {
-        renderInstant(idx);
+        lines.forEach(function (ln) {
+          appendOutputLine(ln.tag, ln.cls, ln.text);
+        });
+        return;
+      }
+      let idx = 0;
+      function next() {
+        if (myToken !== printToken || idx >= lines.length) {
+          return;
+        }
+        const ln = lines[idx];
+        appendOutputLine(ln.tag, ln.cls, ln.text);
+        idx += 1;
+        setTimeout(next, 95);
+      }
+      next();
+    }
+
+    function executeTerminalCommand(rawCmd) {
+      const trimmed = rawCmd.trim();
+      if (!trimmed) {
+        return;
+      }
+      const cmd = trimmed.toLowerCase();
+      cmdHistory.push(trimmed);
+      historyPos = cmdHistory.length;
+
+      if (cmd === "clear" || cmd === "cls") {
+        printToken += 1;
+        terminalOutput.innerHTML = "";
         return;
       }
 
-      const sc = scenarios[idx];
-      setActiveTabUI(idx);
-      terminalOutput.innerHTML = "";
-      const cmdRow = createCmdLine("");
-      const cmdSpan = cmdRow.querySelector(".t-cmd");
-      terminalOutput.appendChild(cmdRow);
+      appendPromptLine(trimmed);
 
-      let charPos = 0;
-      function typeChar() {
-        if (token !== runToken) { return; }
-        if (charPos <= sc.cmd.length) {
-          cmdSpan.textContent = sc.cmd.slice(0, charPos);
-          charPos += 1;
-          typeTimer = setTimeout(typeChar, 22);
-        } else {
-          let lineIdx = 0;
-          function appendNextLine() {
-            if (token !== runToken) { return; }
-            if (lineIdx < sc.lines.length) {
-              terminalOutput.appendChild(createOutLine(sc.lines[lineIdx]));
-              lineIdx += 1;
-              typeTimer = setTimeout(appendNextLine, 160);
-            } else if (autoAdvance) {
-              cycleTimer = setTimeout(function () {
-                if (token === runToken && !document.hidden) {
-                  playScenario((idx + 1) % scenarios.length, true);
-                }
-              }, 2800);
-            }
-          }
-          typeTimer = setTimeout(appendNextLine, 140);
-        }
+      if (cmd === "help") {
+        streamLines([
+          { tag: "CMD", cls: "t-cyan", text: "run 1c | run feed | run forge | run tour" },
+          { tag: "INFO", cls: "t-ok", text: "stack | contact | owl | overdrive | clear" }
+        ]);
+      } else if (cmd === "run 1c") {
+        streamLines([
+          { tag: "PARSE", cls: "t-cyan", text: "samples/03_invoice_supplier.pdf -> 14 positions" },
+          { tag: "VALID", cls: "t-ok", text: "Pydantic v2 ИНН/БИН + НДС OK -> CommerceML 2.08" },
+          { tag: "DONE", cls: "t-ok", text: "SQLite audit #42 · pytest 18/18 passed" }
+        ]);
+      } else if (cmd === "run feed") {
+        streamLines([
+          { tag: "READ", cls: "t-cyan", text: "price_dirty_5000.xlsx (read_only + mergeCells)" },
+          { tag: "OK", cls: "t-ok", text: "7.7s · 20.18 MB RAM · lxml recover=False" },
+          { tag: "XML", cls: "t-ok", text: "3 100 Avito v3 / 3 550 Kaspi (0 errors) · pytest 19/19" }
+        ]);
+      } else if (cmd === "run forge") {
+        streamLines([
+          { tag: "PIPE", cls: "t-cyan", text: "Radar -> Anti-slop LLM -> Lumean TTS -> 4K index" },
+          { tag: "PASS", cls: "t-ok", text: "Render #103 · 29.7s · 66/66 ASS words · 0 repeats" }
+        ]);
+      } else if (cmd === "run tour") {
+        streamLines([
+          { tag: "SSE", cls: "t-cyan", text: "Serper -> Tavily -> DDG | Semaphore(4) fact-check" },
+          { tag: "OK", cls: "t-ok", text: "Groq Whisper + json_repair · 94% match score" }
+        ]);
+      } else if (cmd === "stack") {
+        streamLines([
+          { tag: "BACK", cls: "t-cyan", text: "Python 3.11+, FastAPI, Pydantic v2, lxml, SQLite WAL, Docker" },
+          { tag: "AI/OPS", cls: "t-ok", text: "Gemini/Groq, FFmpeg, Whisper, AD, Alt Linux, Windows" }
+        ]);
+      } else if (cmd === "contact") {
+        streamLines([
+          { tag: "TG", cls: "t-cyan", text: "https://t.me/artemhlbk (@artemhlbk)" },
+          { tag: "MAIL", cls: "t-ok", text: "efimenko2002@gmail.com | github.com/owl-builds" }
+        ]);
+      } else if (cmd === "owl") {
+        appendAsciiOwl();
+      } else if (cmd === "overdrive") {
+        const active = toggleOverdrive();
+        streamLines([
+          { tag: "MODE", cls: active ? "t-ok" : "t-amber", text: active ? "Neon Overdrive ENABLED" : "Neon Overdrive DISABLED" }
+        ]);
+      } else {
+        streamLines([
+          { tag: "ERR", cls: "t-amber", text: "Unknown command '" + trimmed + "'. Type 'help'." }
+        ]);
       }
-      typeChar();
     }
 
-    terminalTabs.forEach(function (tab) {
-      tab.addEventListener("click", function () {
-        const idx = Number(tab.getAttribute("data-tab") || "0");
-        playScenario(idx, true);
+    if (terminalForm && terminalInput) {
+      terminalForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        executeTerminalCommand(terminalInput.value);
+        terminalInput.value = "";
+      });
+
+      terminalInput.addEventListener("keydown", function (event) {
+        if (event.key === "ArrowUp" && cmdHistory.length) {
+          event.preventDefault();
+          historyPos = Math.max(0, historyPos - 1);
+          terminalInput.value = cmdHistory[historyPos];
+        } else if (event.key === "ArrowDown" && cmdHistory.length) {
+          event.preventDefault();
+          historyPos = Math.min(cmdHistory.length, historyPos + 1);
+          terminalInput.value = cmdHistory[historyPos] || "";
+        }
+      });
+    }
+
+    terminalChips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        const cmd = chip.getAttribute("data-cmd") || "";
+        executeTerminalCommand(cmd);
+        if (terminalInput) {
+          terminalInput.focus();
+        }
       });
     });
 
-    if (prefersReducedMotion) {
-      renderInstant(0);
-    } else {
-      playScenario(0, true);
+    /* Welcome auto-run */
+    if (!prefersReducedMotion) {
+      terminalOutput.innerHTML = "";
+      appendPromptLine("owl-builds --status --latest");
+      streamLines([
+        { tag: "1C", cls: "t-ok", text: "invoice-1c-bridge -> CommerceML 2.08 OK (18/18 pytest)" },
+        { tag: "FEED", cls: "t-ok", text: "feed-forge -> 5 000 rows / 7.7s / 0 XML errors" },
+        { tag: "TIP", cls: "t-cyan", text: "Нажмите чип сверху или введите 'help' / 'owl' ниже" }
+      ]);
     }
+  }
 
-    document.addEventListener("visibilitychange", function () {
-      if (!document.hidden && !prefersReducedMotion) {
-        playScenario(activeTab, true);
+  /* 6. Interactive Mini-Demos on 4 Featured Cards */
+  const btn1c = document.querySelector('[data-demo="1c"]');
+  if (btn1c) {
+    let running1c = false;
+    btn1c.addEventListener("click", function () {
+      if (running1c) { return; }
+      running1c = true;
+      const segs = Array.from(document.querySelectorAll("[data-xml-step]"));
+      const validBadge = document.getElementById("demo-1c-valid");
+      const statusEl = document.getElementById("demo-1c-status");
+      const labels = ["Проверка ИНН...", "Сверка суммы...", "Схема XSD OK!"];
+      let step = 0;
+
+      segs.forEach(function (s) { s.classList.remove("is-flash"); });
+      if (validBadge) { validBadge.classList.remove("is-burst"); }
+
+      function stepNext() {
+        segs.forEach(function (s) { s.classList.remove("is-flash"); });
+        if (step < segs.length) {
+          segs[step].classList.add("is-flash");
+          if (statusEl) { statusEl.textContent = labels[step]; }
+          step += 1;
+          setTimeout(stepNext, 340);
+        } else {
+          if (validBadge) { validBadge.classList.add("is-burst"); }
+          if (statusEl) { statusEl.textContent = "VALID · 18/18"; }
+          setTimeout(function () {
+            if (validBadge) { validBadge.classList.remove("is-burst"); }
+            running1c = false;
+          }, 900);
+        }
       }
+      stepNext();
     });
   }
 
-  /* 6. Hero Metric Counters */
-  const counters = document.querySelectorAll("[data-count]");
-  if (counters.length && !prefersReducedMotion) {
-    counters.forEach(function (el) {
-      const target = Number(el.getAttribute("data-count") || "0");
-      const prefix = el.getAttribute("data-prefix") || "";
-      const suffix = el.getAttribute("data-suffix") || "";
-      if (!target) {
-        el.textContent = prefix + "0" + suffix;
-        return;
+  const btnFeed = document.querySelector('[data-demo="feed"]');
+  if (btnFeed) {
+    let runningFeed = false;
+    btnFeed.addEventListener("click", function () {
+      if (runningFeed) { return; }
+      runningFeed = true;
+      const rowsEl = document.getElementById("ff-rows-count");
+      const statusEl = document.getElementById("ff-xml-status");
+      const barA = document.getElementById("ff-bar-avito");
+      const barK = document.getElementById("ff-bar-kaspi");
+      const valA = document.getElementById("ff-val-avito");
+      const valK = document.getElementById("ff-val-kaspi");
+
+      if (barA && barK) {
+        barA.classList.add("is-instant");
+        barK.classList.add("is-instant");
+        void barA.offsetWidth;
+        barA.classList.remove("is-instant");
+        barK.classList.remove("is-instant");
       }
-      const duration = 850;
+      if (statusEl) {
+        statusEl.textContent = "running...";
+        statusEl.classList.remove("status-flash");
+      }
+
+      const duration = 1200;
       const start = performance.now();
       function tick(now) {
         const t = Math.min(1, (now - start) / duration);
         const eased = 1 - Math.pow(1 - t, 3);
-        const val = Math.round(target * eased);
-        el.textContent = prefix + String(val) + suffix;
+        if (rowsEl) { rowsEl.textContent = Math.round(5000 * eased).toLocaleString("ru-RU"); }
+        if (valA) { valA.textContent = Math.round(3100 * eased).toLocaleString("ru-RU"); }
+        if (valK) { valK.textContent = Math.round(3550 * eased).toLocaleString("ru-RU"); }
+
         if (t < 1) {
           window.requestAnimationFrame(tick);
+        } else {
+          if (statusEl) {
+            statusEl.textContent = "0 XML errors";
+            statusEl.classList.add("status-flash");
+            setTimeout(function () { statusEl.classList.remove("status-flash"); }, 900);
+          }
+          runningFeed = false;
         }
       }
       window.requestAnimationFrame(tick);
     });
   }
 
-  /* 7. Scroll Reveal (IntersectionObserver) */
+  const btnTour = document.querySelector('[data-demo="tour"]');
+  if (btnTour) {
+    const packets = [
+      '{"match": 94, "room": "sea_view", "checks": 4}',
+      '{"match": 97, "beach_m": 85, "llm": "gemini"}',
+      '{"match": 91, "quiet_floor": true, "fx": "RUB"}',
+      '{"match": 96, "whisper": "ok", "source": "tavily"}'
+    ];
+    let pIdx = 0;
+    let typingTour = false;
+    btnTour.addEventListener("click", function () {
+      if (typingTour) { return; }
+      typingTour = true;
+      pIdx = (pIdx + 1) % packets.length;
+      const targetStr = packets[pIdx];
+      const payloadEl = document.getElementById("tour-sse-payload");
+      const lineEl = document.getElementById("tour-sse-line");
+      if (!payloadEl) { typingTour = false; return; }
+
+      if (prefersReducedMotion) {
+        payloadEl.textContent = targetStr;
+        typingTour = false;
+        return;
+      }
+
+      if (lineEl) { lineEl.classList.add("sse-flash"); }
+      let pos = 0;
+      function stepChar() {
+        pos += 2;
+        payloadEl.textContent = targetStr.slice(0, pos);
+        if (pos < targetStr.length) {
+          setTimeout(stepChar, 18);
+        } else {
+          if (lineEl) {
+            setTimeout(function () { lineEl.classList.remove("sse-flash"); }, 500);
+          }
+          typingTour = false;
+        }
+      }
+      stepChar();
+    });
+  }
+
+  /* 7. Kinetic Typography: Text Scramble + Hero Counters */
+  const SCRAMBLE_CHARS = "0123456789ABCDEF#%*+";
+  function scrambleElement(el, finalStr, durationMs) {
+    if (prefersReducedMotion) {
+      el.textContent = finalStr;
+      return;
+    }
+    const start = performance.now();
+    function frame(now) {
+      const progress = Math.min(1, (now - start) / durationMs);
+      const locked = Math.floor(progress * finalStr.length);
+      let out = "";
+      for (let i = 0; i < finalStr.length; i += 1) {
+        const ch = finalStr[i];
+        if (i < locked || ch === " " || ch === "~") {
+          out += ch;
+        } else {
+          out += SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
+        }
+      }
+      el.textContent = out;
+      if (progress < 1) {
+        window.requestAnimationFrame(frame);
+      } else {
+        el.textContent = finalStr;
+      }
+    }
+    window.requestAnimationFrame(frame);
+  }
+
+  document.querySelectorAll("[data-count]").forEach(function (el) {
+    const finalText = el.getAttribute("data-scramble") || el.textContent;
+    scrambleElement(el, finalText, 780);
+  });
+
+  const sectionScrambles = Array.from(document.querySelectorAll("[data-scramble]:not([data-count])"));
+  if (sectionScrambles.length && !prefersReducedMotion && "IntersectionObserver" in window) {
+    const scrambleObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            const target = entry.target;
+            const txt = target.getAttribute("data-scramble") || target.textContent;
+            scrambleElement(target, txt, 520);
+            scrambleObserver.unobserve(target);
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+    sectionScrambles.forEach(function (el) { scrambleObserver.observe(el); });
+  }
+
+  /* 8. Scroll Reveal (IntersectionObserver) */
   const revealItems = document.querySelectorAll(".reveal");
   if (revealItems.length) {
     revealItems.forEach(function (el, idx) {
@@ -660,7 +946,7 @@
     }
   }
 
-  /* 8. Mobile Nav */
+  /* 9. Mobile Nav */
   const navToggle = document.querySelector(".nav-toggle");
   const mainNav = document.getElementById("main-nav");
   if (navToggle && mainNav) {
@@ -669,15 +955,15 @@
       navToggle.setAttribute("aria-expanded", String(open));
     });
 
-    mainNav.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
+    mainNav.querySelectorAll("a, button").forEach(function (item) {
+      item.addEventListener("click", function () {
         mainNav.classList.remove("is-open");
         navToggle.setAttribute("aria-expanded", "false");
       });
     });
   }
 
-  /* 9. Sliding Pill Filters & Smooth Card Filtering */
+  /* 10. Sliding Pill Filters & Smooth Card Filtering */
   const filterBar = document.querySelector(".filter-bar");
   const filterPill = document.getElementById("filter-pill-bg");
   const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
@@ -756,7 +1042,7 @@
     });
   });
 
-  /* 10. Modal Dialog */
+  /* 11. Modal Dialog */
   const modal = document.getElementById("project-modal");
   const modalClose = document.getElementById("modal-close");
   const modalStatus = document.getElementById("modal-status");
@@ -875,36 +1161,26 @@
     });
   }
 
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape" && modal && !modal.hidden) {
-      closeProjectModal();
-    }
-  });
+  /* 12. Copy Helper */
+  function copyText(value, btn) {
+    const original = btn ? btn.textContent : "";
+    const done = function () {
+      if (btn) {
+        btn.textContent = "Скопировано";
+        setTimeout(function () { btn.textContent = original; }, 1400);
+      }
+      showToast("Скопировано: " + value);
+    };
 
-  /* 11. Copy Contacts + Toast */
-  const toastEl = document.getElementById("copy-toast");
-  let toastTimer = null;
-
-  function showToast(message) {
-    if (!toastEl) {
-      return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(done).catch(function () {
+        copyFallback(value);
+        done();
+      });
+    } else {
+      copyFallback(value);
+      done();
     }
-    toastEl.textContent = message;
-    toastEl.hidden = false;
-    window.requestAnimationFrame(function () {
-      toastEl.classList.add("is-visible");
-    });
-    if (toastTimer) {
-      clearTimeout(toastTimer);
-    }
-    toastTimer = setTimeout(function () {
-      toastEl.classList.remove("is-visible");
-      setTimeout(function () {
-        if (!toastEl.classList.contains("is-visible")) {
-          toastEl.hidden = true;
-        }
-      }, 200);
-    }, 2200);
   }
 
   function copyFallback(text) {
@@ -924,25 +1200,248 @@
 
   document.querySelectorAll("[data-copy]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      const value = btn.getAttribute("data-copy") || "";
-      const original = btn.textContent;
-      const done = function () {
-        btn.textContent = "Скопировано";
-        showToast("Скопировано: " + value);
-        setTimeout(function () {
-          btn.textContent = original;
-        }, 1400);
-      };
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(value).then(done).catch(function () {
-          copyFallback(value);
-          done();
-        });
-      } else {
-        copyFallback(value);
-        done();
-      }
+      copyText(btn.getAttribute("data-copy") || "", btn);
     });
   });
+
+  /* 13. Raycast-style Command Palette (Ctrl + K) */
+  const cmdkModal = document.getElementById("cmdk-modal");
+  const cmdkTrigger = document.getElementById("cmdk-trigger");
+  const cmdkClose = document.getElementById("cmdk-close");
+  const cmdkInput = document.getElementById("cmdk-input");
+  const cmdkList = document.getElementById("cmdk-list");
+
+  if (cmdkModal && cmdkInput && cmdkList) {
+    const projectItems = Object.keys(PROJECT_DETAILS).map(function (id) {
+      const p = PROJECT_DETAILS[id];
+      return {
+        group: "Проекты",
+        label: p.title,
+        sub: p.scale,
+        keywords: (p.title + " " + p.subtitle + " " + p.stack.join(" ")).toLowerCase(),
+        run: function () {
+          const allBtn = document.querySelector('.filter-btn[data-filter="all"]');
+          if (allBtn && !allBtn.classList.contains("is-active")) {
+            allBtn.click();
+          }
+          const cardEl = document.querySelector('.project-card[data-id="' + id + '"]');
+          if (cardEl) {
+            cardEl.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "center" });
+          }
+          openProjectModal(id, cmdkTrigger);
+        }
+      };
+    });
+
+    const actionItems = [
+      {
+        group: "Действия",
+        label: "Переключить режим Neon Overdrive",
+        sub: "усиление свечения и частиц",
+        keywords: "overdrive neon glow режим неон",
+        run: function () { toggleOverdrive(); }
+      },
+      {
+        group: "Действия",
+        label: "Скопировать Telegram (@artemhlbk)",
+        sub: "буфер обмена",
+        keywords: "telegram tg @artemhlbk контакт",
+        run: function () { copyText("@artemhlbk", null); }
+      },
+      {
+        group: "Действия",
+        label: "Скопировать Email (efimenko2002@gmail.com)",
+        sub: "буфер обмена",
+        keywords: "email mail почта efimenko2002",
+        run: function () { copyText("efimenko2002@gmail.com", null); }
+      },
+      {
+        group: "Действия",
+        label: "Открыть профиль GitHub (owl-builds)",
+        sub: "новая вкладка",
+        keywords: "github git owl-builds профиль",
+        run: function () { window.open("https://github.com/owl-builds", "_blank", "noopener,noreferrer"); }
+      },
+      {
+        group: "Навигация",
+        label: "Перейти к Инженерному стеку",
+        sub: "#stack",
+        keywords: "stack стек технологии",
+        run: function () {
+          const sec = document.getElementById("stack");
+          if (sec) { sec.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" }); }
+        }
+      },
+      {
+        group: "Навигация",
+        label: "Перейти к Контактам",
+        sub: "#contacts",
+        keywords: "contacts контакты связь",
+        run: function () {
+          const sec = document.getElementById("contacts");
+          if (sec) { sec.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" }); }
+        }
+      }
+    ];
+
+    const allCmdItems = projectItems.concat(actionItems);
+    let filteredCmds = allCmdItems.slice();
+    let selectedCmdIdx = 0;
+
+    function renderCmdkList() {
+      cmdkList.innerHTML = "";
+      if (!filteredCmds.length) {
+        const empty = document.createElement("div");
+        empty.className = "cmdk-empty";
+        empty.textContent = "Ничего не найдено";
+        cmdkList.appendChild(empty);
+        return;
+      }
+
+      let lastGroup = "";
+      filteredCmds.forEach(function (item, idx) {
+        if (item.group !== lastGroup) {
+          lastGroup = item.group;
+          const grp = document.createElement("div");
+          grp.className = "cmdk-group-label";
+          grp.textContent = lastGroup;
+          cmdkList.appendChild(grp);
+        }
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cmdk-item" + (idx === selectedCmdIdx ? " is-selected" : "");
+        btn.setAttribute("role", "option");
+        btn.setAttribute("aria-selected", String(idx === selectedCmdIdx));
+
+        const titleSpan = document.createElement("span");
+        titleSpan.textContent = item.label;
+        const subSpan = document.createElement("span");
+        subSpan.className = "cmdk-item-sub";
+        subSpan.textContent = item.sub;
+
+        btn.appendChild(titleSpan);
+        btn.appendChild(subSpan);
+        btn.addEventListener("click", function () {
+          closeCmdk();
+          item.run();
+        });
+        btn.addEventListener("mousemove", function () {
+          if (selectedCmdIdx !== idx) {
+            selectedCmdIdx = idx;
+            updateSelectedItemUI();
+          }
+        });
+        cmdkList.appendChild(btn);
+      });
+    }
+
+    function updateSelectedItemUI() {
+      const els = cmdkList.querySelectorAll(".cmdk-item");
+      els.forEach(function (el, idx) {
+        const sel = idx === selectedCmdIdx;
+        el.classList.toggle("is-selected", sel);
+        el.setAttribute("aria-selected", String(sel));
+        if (sel) {
+          el.scrollIntoView({ block: "nearest" });
+        }
+      });
+    }
+
+    function openCmdk() {
+      if (!cmdkModal.hidden) { return; }
+      if (modal && !modal.hidden) { closeProjectModal(); }
+      cmdkInput.value = "";
+      filteredCmds = allCmdItems.slice();
+      selectedCmdIdx = 0;
+      renderCmdkList();
+
+      cmdkModal.hidden = false;
+      cmdkModal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+      window.requestAnimationFrame(function () {
+        cmdkModal.classList.add("is-open");
+        cmdkInput.focus();
+      });
+    }
+
+    function closeCmdk() {
+      if (cmdkModal.hidden) { return; }
+      cmdkModal.classList.remove("is-open");
+      cmdkModal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("modal-open");
+      const done = function () { cmdkModal.hidden = true; };
+      if (prefersReducedMotion) {
+        done();
+      } else {
+        setTimeout(done, 160);
+      }
+    }
+
+    cmdkInput.addEventListener("input", function () {
+      const q = cmdkInput.value.trim().toLowerCase();
+      filteredCmds = q
+        ? allCmdItems.filter(function (it) { return it.keywords.indexOf(q) !== -1; })
+        : allCmdItems.slice();
+      selectedCmdIdx = 0;
+      renderCmdkList();
+    });
+
+    cmdkInput.addEventListener("keydown", function (event) {
+      if (!filteredCmds.length) { return; }
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        selectedCmdIdx = (selectedCmdIdx + 1) % filteredCmds.length;
+        updateSelectedItemUI();
+      } else if (event.key === "ArrowUp") {
+        event.preventDefault();
+        selectedCmdIdx = (selectedCmdIdx - 1 + filteredCmds.length) % filteredCmds.length;
+        updateSelectedItemUI();
+      } else if (event.key === "Enter") {
+        event.preventDefault();
+        const chosen = filteredCmds[selectedCmdIdx];
+        if (chosen) {
+          closeCmdk();
+          chosen.run();
+        }
+      }
+    });
+
+    if (cmdkTrigger) {
+      cmdkTrigger.addEventListener("click", openCmdk);
+    }
+    if (cmdkClose) {
+      cmdkClose.addEventListener("click", closeCmdk);
+    }
+    cmdkModal.addEventListener("click", function (event) {
+      if (event.target === cmdkModal) {
+        closeCmdk();
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        if (cmdkModal.hidden) {
+          openCmdk();
+        } else {
+          closeCmdk();
+        }
+        return;
+      }
+      if (event.key === "Escape") {
+        if (!cmdkModal.hidden) {
+          closeCmdk();
+        } else if (modal && !modal.hidden) {
+          closeProjectModal();
+        }
+      }
+    });
+  } else {
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && modal && !modal.hidden) {
+        closeProjectModal();
+      }
+    });
+  }
 })();
