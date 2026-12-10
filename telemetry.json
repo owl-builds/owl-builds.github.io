@@ -1,8 +1,7 @@
 {
   "schema_version": "1.0.0",
   "owner": "owl-builds",
-  "updated_at": "2026-12-10T13:58:09.640Z",
-  "source": "github_api_authenticated",
+  "source": "github_actions_cron",
   "audit": {
     "leaks": 0,
     "errors": 0,
@@ -18,7 +17,7 @@
     "ci_enabled_repos": 2,
     "ci_passing_repos": 2,
     "ci_label": "CI: 2/2 passing",
-    "last_public_push_at": "2026-12-10T13:56:15Z"
+    "last_public_push_at": "2026-12-10T13:58:32Z"
   },
   "repos": [
     {
@@ -34,11 +33,11 @@
         "pytest": 0,
         "total": 27
       },
+      "pushed_at": "2026-12-10T11:29:00Z",
       "ci_status": "no_ci",
       "ci_workflow": null,
       "ci_run_url": null,
-      "ci_updated_at": null,
-      "pushed_at": "2026-12-10T11:29:00Z"
+      "ci_updated_at": null
     },
     {
       "slug": "feed-forge",
@@ -53,11 +52,11 @@
         "pytest": 19,
         "total": 19
       },
+      "pushed_at": "2026-12-09T06:30:12Z",
       "ci_status": "no_ci",
       "ci_workflow": null,
       "ci_run_url": null,
-      "ci_updated_at": null,
-      "pushed_at": "2026-12-09T06:30:12Z"
+      "ci_updated_at": null
     },
     {
       "slug": "invoice-1c-bridge",
@@ -72,11 +71,11 @@
         "pytest": 18,
         "total": 18
       },
+      "pushed_at": "2026-12-09T06:29:24Z",
       "ci_status": "no_ci",
       "ci_workflow": null,
       "ci_run_url": null,
-      "ci_updated_at": null,
-      "pushed_at": "2026-12-09T06:29:24Z"
+      "ci_updated_at": null
     },
     {
       "slug": "tourscout-v2",
@@ -91,11 +90,11 @@
         "pytest": 0,
         "total": 0
       },
+      "pushed_at": "2026-12-09T06:29:51Z",
       "ci_status": "no_ci",
       "ci_workflow": null,
       "ci_run_url": null,
-      "ci_updated_at": null,
-      "pushed_at": "2026-12-09T06:29:51Z"
+      "ci_updated_at": null
     },
     {
       "slug": "keramika-todo-pwa",
@@ -110,11 +109,11 @@
         "pytest": 0,
         "total": 34
       },
+      "pushed_at": "2026-12-10T06:24:09Z",
       "ci_status": "passing",
       "ci_workflow": "CI Quality & E2E",
       "ci_run_url": "https://github.com/owl-builds/todo-app/actions/runs/48487054081",
-      "ci_updated_at": "2026-12-10T06:25:14Z",
-      "pushed_at": "2026-12-10T06:24:09Z"
+      "ci_updated_at": "2026-12-10T06:25:14Z"
     },
     {
       "slug": "owl-builds-site",
@@ -129,11 +128,12 @@
         "pytest": 0,
         "total": 0
       },
+      "pushed_at": "2026-12-10T13:58:32Z",
       "ci_status": "passing",
       "ci_workflow": "pages build and deployment",
       "ci_run_url": "https://github.com/owl-builds/owl-builds.github.io/actions/runs/48561864847",
-      "ci_updated_at": "2026-12-10T13:56:56Z",
-      "pushed_at": "2026-12-10T13:56:15Z"
+      "ci_updated_at": "2026-12-10T13:56:56Z"
     }
-  ]
+  ],
+  "updated_at": "2026-12-10T13:58:46.646Z"
 }
