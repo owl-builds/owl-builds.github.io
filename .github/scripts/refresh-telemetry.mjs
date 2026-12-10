@@ -61,7 +61,7 @@ async function fetchRepoTelemetry(entry) {
 
   try {
     const runsRes = await fetch(
-      `https://api.github.com/repos/${encodeURIComponent(entry.owner)}/${encodeURIComponent(entry.repo)}/actions/runs?per_page=1`,
+      `https://api.github.com/repos/${encodeURIComponent(entry.owner)}/${encodeURIComponent(entry.repo)}/actions/runs?per_page=5&status=completed`,
       { headers, signal: AbortSignal.timeout(10000) }
     );
     if (runsRes.ok) {
