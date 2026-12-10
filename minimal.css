@@ -482,3 +482,200 @@ h2 {
     padding-top: 40px;
   }
 }
+
+/* telemetry-wall:start */
+/* Live Engineering Wall — монохромная полоса инженерной телеметрии (WCAG AA) */
+.telemetry-wall {
+  padding: 20px 0 0;
+}
+
+.tw-shell {
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  overflow: hidden;
+}
+
+.tw-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 11px 16px;
+}
+
+.tw-signals {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #cbd5e1;
+}
+
+.tw-sig {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.tw-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #34d399;
+  flex-shrink: 0;
+}
+
+.tw-dot--warn {
+  background: #fbbf24;
+}
+
+.tw-sig strong {
+  color: #eef2f6;
+  font-weight: 600;
+}
+
+.tw-sig-sub {
+  color: #98a2b3;
+}
+
+.tw-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.03);
+  color: #eef2f6;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.tw-toggle:hover,
+.tw-toggle:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  outline: none;
+}
+
+.tw-panel {
+  border-top: 1px solid var(--border);
+  padding: 14px 16px 12px;
+  background: #0c1017;
+}
+
+.tw-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tw-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  text-align: left;
+}
+
+.tw-table th,
+.tw-table td {
+  padding: 8px 10px 8px 0;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.tw-table th {
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #98a2b3;
+}
+
+.tw-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tw-repo-link {
+  color: #eef2f6;
+  font-weight: 600;
+}
+
+.tw-repo-link:hover {
+  color: #7dd3fc;
+  text-decoration: underline;
+}
+
+.tw-repo-slug {
+  display: block;
+  font-size: 11px;
+  color: #98a2b3;
+}
+
+.tw-ci-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--border-strong);
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.tw-ci-badge--passing {
+  color: #34d399;
+  border-color: rgba(52, 211, 153, 0.38);
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.tw-ci-badge--failing {
+  color: #fca5a5;
+  border-color: rgba(248, 113, 113, 0.42);
+  background: rgba(239, 68, 68, 0.12);
+}
+
+.tw-ci-badge--running {
+  color: #7dd3fc;
+  border-color: rgba(56, 189, 248, 0.4);
+  background: rgba(56, 189, 248, 0.1);
+}
+
+.tw-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: #98a2b3;
+}
+
+@media (max-width: 720px) {
+  .tw-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .tw-signals {
+    gap: 6px 14px;
+    font-size: 11.5px;
+  }
+
+  .tw-toggle {
+    align-self: flex-start;
+  }
+}
+/* telemetry-wall:end */

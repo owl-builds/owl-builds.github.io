@@ -1,0 +1,42 @@
+name: Update Live Engineering Telemetry
+
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-live-telemetry
+  cancel-in-progress: true
+
+jobs:
+  refresh-telemetry:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout owl-builds.github.io
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Refresh telemetry.json from public whitelist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node .github/scripts/refresh-telemetry.mjs
+
+      - name: Commit updated telemetry.json if changed
+        run: |
+          if git diff --quiet telemetry.json; then
+            echo "telemetry.json unchanged — skipping commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add telemetry.json
+          git commit -m "chore(telemetry): update live engineering wall [skip ci]"
+          git push

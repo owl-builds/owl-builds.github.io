@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="minimal.css?v=5">
+  <link rel="stylesheet" href="minimal.css?v=6">
 </head>
 <body>
   <header class="site-header">
@@ -59,6 +59,42 @@
       </div>
     </section>
 
+    
+    <!-- telemetry-wall:start -->
+    <section class="telemetry-wall" id="telemetry-wall" aria-label="Инженерная телеметрия качества">
+      <div class="tw-shell">
+        <div class="tw-bar">
+          <div class="tw-signals" id="tw-signals">
+            <span class="tw-sig" title="31 Playwright · 30 Unit · 37 pytest"><span class="tw-dot" aria-hidden="true"></span><strong id="tw-tests-total">98 tests</strong> <span class="tw-sig-sub" id="tw-tests-sub">(31 Playwright · 30 Unit · 37 pytest)</span></span>
+            <span class="tw-sig"><strong id="tw-ci-summary">CI: 2/2 passing</strong></span>
+            <span class="tw-sig"><strong id="tw-audit-summary">Audit: 0 leaks</strong></span>
+            <span class="tw-sig"><span class="tw-sig-sub">Last push:</span> <strong id="tw-last-push">today</strong></span>
+          </div>
+          <button type="button" class="tw-toggle" id="tw-toggle" aria-expanded="false" aria-controls="tw-panel">Details</button>
+        </div>
+        <div class="tw-panel" id="tw-panel" hidden>
+          <div class="tw-table-wrap">
+            <table class="tw-table" aria-label="Публичные репозитории owl-builds">
+              <thead>
+                <tr>
+                  <th>Repository</th>
+                  <th>Tests</th>
+                  <th>GitHub Actions</th>
+                  <th>Last Push</th>
+                </tr>
+              </thead>
+              <tbody id="tw-tbody"></tbody>
+            </table>
+          </div>
+          <div class="tw-foot">
+            <span id="tw-updated-at">Snapshot: embedded baseline</span>
+            <span id="tw-scope-note">Whitelist: 6 public repos · 0 private repos exposed</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- telemetry-wall:end -->
+
     <section class="projects" aria-labelledby="projects-heading">
       <div class="section-top">
         <h2 id="projects-heading">Ключевые проекты</h2>
@@ -86,8 +122,8 @@
               <h3>FeedForge v2</h3>
               <span class="tag">Python 3.11+ · FastAPI · lxml · openpyxl</span>
             </div>
-            <p class="fact">Модульный сервис на Python и FastAPI для очистки прайсов поставщиков (XLSX/CSV) и генерации валидных фидов Avito XML v3 и Kaspi.kz XML с интерактивным QA-отчётом.</p>
-            <p class="fact fact-muted">5 000 строк обработано за 7.69 с при пике памяти 20.18 МБ (tracemalloc)</p>
+            <p class="fact">FastAPI Web-UI + CLI сервис очистки грязных прайсов (UTF-8/CP1251, сдвинутые шапки, дубли SKU, 4 валюты, HTML-мусор) в валидные Avito XML v3 и Kaspi XML с QA-отчётами и 19 автотестами pytest.</p>
+            <p class="fact fact-muted">Стресс-тест 5 000 грязных строк за 7.7 с при пике 20.18 МБ (tracemalloc)</p>
           </div>
           <div class="project-link">
             <a class="repo-link" href="https://github.com/owl-builds/feed-forge" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -100,8 +136,8 @@
               <h3>Invoice 1C Bridge</h3>
               <span class="tag">Python 3.11+ · FastAPI · Pydantic v2 · CommerceML 2.08</span>
             </div>
-            <p class="fact">Интеграционный FastAPI-шлюз авторазбора хаотичных B2B-заявок и счетов (XLSX, CSV, PDF, письма) через LLM с офлайн-фолбэком и строгим контрактом Pydantic v2 в CommerceML 2.08 для 1С.</p>
-            <p class="fact fact-muted">Поддержка 5 форматов входа: .xlsx, .xlsm, .csv, .pdf, .txt/.eml</p>
+            <p class="fact">Интеграционный FastAPI-шлюз авторазбора .xlsx/.xlsm/.csv CP1251/.pdf/.txt/.eml в CommerceML 2.08 XML с оффлайн-фолбэком DeterministicMockExtractor, Pydantic v2 (ИНН/БИН, строки, НДС), SQLite аудитом, Telegram, Docker Compose и 18 автотестами pytest.</p>
+            <p class="fact fact-muted">Входные форматы: .xlsx/.xlsm/.csv CP1251/.pdf/.txt/.eml -&gt; CommerceML 2.08 XML</p>
           </div>
           <div class="project-link">
             <a class="repo-link" href="https://github.com/owl-builds/invoice-1c-bridge" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -112,10 +148,10 @@
           <div class="project-main">
             <div class="project-head">
               <h3>ContentForge</h3>
-              <span class="tag">Python 3.11+ · FastAPI · SQLite WAL · FFmpeg</span>
+              <span class="tag">Python 3.11+ · FastAPI · HTMX · SQLite WAL</span>
             </div>
-            <p class="fact">Локальный 66-модульный пайплайн автоматической сборки вертикальных AI-видео 9:16 и демо-шоурилов (FastAPI, SQLite WAL, FFmpeg, faster-whisper) с автоматическим Quality Gate.</p>
-            <p class="fact fact-muted">66 модулей + 9 таблиц SQLite WAL</p>
+            <p class="fact">Локальный 66-модульный AI-видео конвейер (FastAPI/HTMX, SQLite WAL 9 таблиц, Telegram-пульт, 1080×1920 с Quality Gate); боевой прогон Render #103: 29.7 с, 66/66 слов ASS (100% faster-whisper), 0 повторов сцен, PASS.</p>
+            <p class="fact fact-muted">66 модулей, FastAPI/HTMX + SQLite WAL (9 таблиц) + Telegram-пульт</p>
           </div>
           <div class="project-link">
             <span class="repo-private">Private / демо по запросу</span>
@@ -128,8 +164,8 @@
               <h3>TourScout v2</h3>
               <span class="tag">Python 3.11+ · FastAPI · SSE · Pydantic</span>
             </div>
-            <p class="fact">Сервис умного подбора отелей и категорий номеров на FastAPI с 3-уровневыми фолбэками поиска и LLM, потоковым SSE-фактчекингом, учётом квот и голосовым вводом Groq Whisper.</p>
-            <p class="fact fact-muted">3-уровневый фолбэк поиска и 3-уровневый фолбэк LLM</p>
+            <p class="fact">Компактный (18 файлов) FastAPI-сервис подбора отелей и номеров с голосовым вводом (Groq Whisper), трёхуровневыми фолбэками поиска (Serper -&gt; Tavily -&gt; DuckDuckGo) и LLM (Gemini -&gt; AnyModel -&gt; Groq + json_repair), Semaphore(4), SSE-стримингом и /api/debug.</p>
+            <p class="fact fact-muted">Компактный деплой: 18 файлов</p>
           </div>
           <div class="project-link">
             <a class="repo-link" href="https://github.com/owl-builds/tourscout-v2" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -231,5 +267,157 @@
       });
     })();
   </script>
+  <!-- telemetry-script:start -->
+  <script>
+    (function () {
+      "use strict";
+      var FALLBACK = {"schema_version":"1.0.0","owner":"owl-builds","updated_at":"2026-12-10T13:54:14.415Z","source":"github_api_authenticated","audit":{"leaks":0,"errors":0,"passed":true,"checked_at":"2026-12-10T12:43:31.238Z"},"summary":{"public_repos":6,"playwright":31,"unit":30,"pytest":37,"tests_total":98,"ci_enabled_repos":2,"ci_passing_repos":2,"ci_label":"CI: 2/2 passing","last_public_push_at":"2026-12-10T11:29:05Z"},"repos":[{"slug":"tempo-studio-suite","public_name":"Tempo Studio Suite","repo":"tempo-studio-suite","owner":"owl-builds","url":"https://github.com/owl-builds/tempo-studio-suite","visibility":"anonymized","tests":{"playwright":21,"unit":6,"pytest":0,"total":27},"ci_status":"no_ci","ci_workflow":null,"ci_run_url":null,"ci_updated_at":null,"pushed_at":"2026-12-10T11:29:00Z"},{"slug":"feed-forge","public_name":"FeedForge v2","repo":"feed-forge","owner":"owl-builds","url":"https://github.com/owl-builds/feed-forge","visibility":"public","tests":{"playwright":0,"unit":0,"pytest":19,"total":19},"ci_status":"no_ci","ci_workflow":null,"ci_run_url":null,"ci_updated_at":null,"pushed_at":"2026-12-09T06:30:12Z"},{"slug":"invoice-1c-bridge","public_name":"Invoice 1C Bridge","repo":"invoice-1c-bridge","owner":"owl-builds","url":"https://github.com/owl-builds/invoice-1c-bridge","visibility":"public","tests":{"playwright":0,"unit":0,"pytest":18,"total":18},"ci_status":"no_ci","ci_workflow":null,"ci_run_url":null,"ci_updated_at":null,"pushed_at":"2026-12-09T06:29:24Z"},{"slug":"tourscout-v2","public_name":"TourScout v2","repo":"tourscout-v2","owner":"owl-builds","url":"https://github.com/owl-builds/tourscout-v2","visibility":"public","tests":{"playwright":0,"unit":0,"pytest":0,"total":0},"ci_status":"no_ci","ci_workflow":null,"ci_run_url":null,"ci_updated_at":null,"pushed_at":"2026-12-09T06:29:51Z"},{"slug":"keramika-todo-pwa","public_name":"To-Do PWA «Керамика»","repo":"todo-app","owner":"owl-builds","url":"https://github.com/owl-builds/todo-app","visibility":"public","tests":{"playwright":10,"unit":24,"pytest":0,"total":34},"ci_status":"passing","ci_workflow":"CI Quality & E2E","ci_run_url":"https://github.com/owl-builds/todo-app/actions/runs/48487054081","ci_updated_at":"2026-12-10T06:25:14Z","pushed_at":"2026-12-10T06:24:09Z"},{"slug":"owl-builds-site","public_name":"owl-builds.github.io","repo":"owl-builds.github.io","owner":"owl-builds","url":"https://github.com/owl-builds/owl-builds.github.io","visibility":"public","tests":{"playwright":0,"unit":0,"pytest":0,"total":0},"ci_status":"passing","ci_workflow":"pages build and deployment","ci_run_url":"https://github.com/owl-builds/owl-builds.github.io/actions/runs/48535836716","ci_updated_at":"2026-12-10T11:29:54Z","pushed_at":"2026-12-10T11:29:05Z"}]};
+      var toggleBtn = document.getElementById("tw-toggle");
+      var panel = document.getElementById("tw-panel");
+      var tbody = document.getElementById("tw-tbody");
+      if (!toggleBtn || !panel || !tbody) return;
+
+      toggleBtn.addEventListener("click", function () {
+        var isHidden = panel.hasAttribute("hidden");
+        if (isHidden) {
+          panel.removeAttribute("hidden");
+          toggleBtn.setAttribute("aria-expanded", "true");
+          toggleBtn.textContent = "Hide";
+        } else {
+          panel.setAttribute("hidden", "");
+          toggleBtn.setAttribute("aria-expanded", "false");
+          toggleBtn.textContent = "Details";
+        }
+      });
+
+      function formatRelative(iso) {
+        if (!iso) return "n/a";
+        var ms = Date.parse(iso);
+        if (isNaN(ms)) return "n/a";
+        var diffDays = Math.floor(Math.max(0, Date.now() - ms) / 86400000);
+        if (diffDays === 0) return "today";
+        if (diffDays === 1) return "1d ago";
+        return diffDays + "d ago";
+      }
+
+      function formatDateShort(iso) {
+        if (!iso) return "—";
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return "—";
+        return d.toISOString().slice(0, 10);
+      }
+
+      function formatTestsCell(t) {
+        if (!t || !t.total) return "—";
+        var parts = [];
+        if (t.playwright) parts.push(t.playwright + " E2E");
+        if (t.unit) parts.push(t.unit + " Unit");
+        if (t.pytest) parts.push(t.pytest + " pytest");
+        return t.total + " (" + parts.join(" · ") + ")";
+      }
+
+      function ciLabelForRepo(r) {
+        if (r.ci_status === "passing") return "passing";
+        if (r.ci_status === "failing") return "failing";
+        if (r.ci_status === "running") return "running";
+        return "no workflow";
+      }
+
+      function render(data) {
+        if (!data || !data.summary || !Array.isArray(data.repos)) return;
+        var s = data.summary;
+        var testsEl = document.getElementById("tw-tests-total");
+        var testsSubEl = document.getElementById("tw-tests-sub");
+        var ciEl = document.getElementById("tw-ci-summary");
+        var auditEl = document.getElementById("tw-audit-summary");
+        var pushEl = document.getElementById("tw-last-push");
+        var updEl = document.getElementById("tw-updated-at");
+        var scopeEl = document.getElementById("tw-scope-note");
+
+        if (testsEl) testsEl.textContent = s.tests_total + " tests";
+        if (testsSubEl) {
+          testsSubEl.textContent =
+            "(" + s.playwright + " Playwright · " + s.unit + " Unit · " + s.pytest + " pytest)";
+        }
+        if (ciEl) ciEl.textContent = s.ci_label || "CI: local verified";
+        if (auditEl && data.audit) auditEl.textContent = "Audit: " + data.audit.leaks + " leaks";
+        if (pushEl) pushEl.textContent = formatRelative(s.last_public_push_at);
+        if (updEl) {
+          var updIso = data.updated_at ? data.updated_at.replace("T", " ").slice(0, 16) + " UTC" : "local";
+          updEl.textContent = "Updated: " + updIso;
+        }
+        if (scopeEl) {
+          scopeEl.textContent =
+            "Whitelist: " + data.repos.length + " public repos · Audit checked " + formatDateShort(data.audit && data.audit.checked_at);
+        }
+
+        while (tbody.firstChild) tbody.removeChild(tbody.firstChild);
+        data.repos.forEach(function (r) {
+          var tr = document.createElement("tr");
+          tr.setAttribute("data-tw-repo", r.repo);
+
+          var tdRepo = document.createElement("td");
+          var a = document.createElement("a");
+          a.className = "tw-repo-link";
+          a.href = r.url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = r.public_name;
+          var sub = document.createElement("span");
+          sub.className = "tw-repo-slug";
+          sub.textContent = r.owner + "/" + r.repo;
+          tdRepo.appendChild(a);
+          tdRepo.appendChild(sub);
+
+          var tdTests = document.createElement("td");
+          tdTests.textContent = formatTestsCell(r.tests);
+
+          var tdCi = document.createElement("td");
+          var badge = document.createElement(r.ci_run_url ? "a" : "span");
+          badge.className =
+            "tw-ci-badge" +
+            (r.ci_status === "passing" || r.ci_status === "failing" || r.ci_status === "running"
+              ? " tw-ci-badge--" + r.ci_status
+              : "");
+          badge.textContent = ciLabelForRepo(r);
+          if (r.ci_run_url) {
+            badge.href = r.ci_run_url;
+            badge.target = "_blank";
+            badge.rel = "noopener noreferrer";
+          }
+          tdCi.appendChild(badge);
+
+          var tdPush = document.createElement("td");
+          tdPush.textContent = formatRelative(r.pushed_at) + " (" + formatDateShort(r.pushed_at) + ")";
+
+          tr.appendChild(tdRepo);
+          tr.appendChild(tdTests);
+          tr.appendChild(tdCi);
+          tr.appendChild(tdPush);
+          tbody.appendChild(tr);
+        });
+      }
+
+      if (FALLBACK) render(FALLBACK);
+
+      if (typeof window.fetch === "function") {
+        window
+          .fetch("./telemetry.json", { cache: "no-cache" })
+          .then(function (res) {
+            if (!res.ok) return null;
+            return res.json();
+          })
+          .then(function (live) {
+            if (live && live.summary && Array.isArray(live.repos)) {
+              render(live);
+            }
+          })
+          .catch(function () {
+            // Тихий fallback на встроенный снимок без ошибок консоли
+          });
+      }
+    })();
+  </script>
+  <!-- telemetry-script:end -->
 </body>
 </html>

@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0.0",
+  "owner": "owl-builds",
+  "generated_at": "2026-12-10T13:54:09.736Z",
+  "audit": {
+    "leaks": 0,
+    "errors": 0,
+    "passed": true,
+    "checked_at": "2026-12-10T12:43:31.238Z"
+  },
+  "totals": {
+    "public_repos": 6,
+    "playwright": 31,
+    "unit": 30,
+    "pytest": 37,
+    "tests_total": 98
+  },
+  "repos": [
+    {
+      "slug": "tempo-studio-suite",
+      "public_name": "Tempo Studio Suite",
+      "repo": "tempo-studio-suite",
+      "owner": "owl-builds",
+      "url": "https://github.com/owl-builds/tempo-studio-suite",
+      "visibility": "anonymized",
+      "tests": {
+        "playwright": 21,
+        "unit": 6,
+        "pytest": 0,
+        "total": 27
+      }
+    },
+    {
+      "slug": "feed-forge",
+      "public_name": "FeedForge v2",
+      "repo": "feed-forge",
+      "owner": "owl-builds",
+      "url": "https://github.com/owl-builds/feed-forge",
+      "visibility": "public",
+      "tests": {
+        "playwright": 0,
+        "unit": 0,
+        "pytest": 19,
+        "total": 19
+      }
+    },
+    {
+      "slug": "invoice-1c-bridge",
+      "public_name": "Invoice 1C Bridge",
+      "repo": "invoice-1c-bridge",
+      "owner": "owl-builds",
+      "url": "https://github.com/owl-builds/invoice-1c-bridge",
+      "visibility": "public",
+      "tests": {
+        "playwright": 0,
+        "unit": 0,
+        "pytest": 18,
+        "total": 18
+      }
+    },
+    {
+      "slug": "tourscout-v2",
+      "public_name": "TourScout v2",
+      "repo": "tourscout-v2",
+      "owner": "owl-builds",
+      "url": "https://github.com/owl-builds/tourscout-v2",
+      "visibility": "public",
+      "tests": {
+        "playwright": 0,
+        "unit": 0,
+        "pytest": 0,
+        "total": 0
+      }
+    },
+    {
+      "slug": "keramika-todo-pwa",
+      "public_name": "To-Do PWA «Керамика»",
+      "repo": "todo-app",
+      "owner": "owl-builds",
+      "url": "https://github.com/owl-builds/todo-app",
+      "visibility": "public",
+      "tests": {
+        "playwright": 10,
+        "unit": 24,
+        "pytest": 0,
+        "total": 34
+      }
+    },
+    {
+      "slug": "owl-builds-site",
+      "public_name": "owl-builds.github.io",
+      "repo": "owl-builds.github.io",
+      "owner": "owl-builds",
+      "url": "https://github.com/owl-builds/owl-builds.github.io",
+      "visibility": "public",
+      "tests": {
+        "playwright": 0,
+        "unit": 0,
+        "pytest": 0,
+        "total": 0
+      }
+    }
+  ]
+}
