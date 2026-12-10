@@ -62,63 +62,91 @@
     <section class="projects" aria-labelledby="projects-heading">
       <div class="section-top">
         <h2 id="projects-heading">Ключевые проекты</h2>
-        <span class="section-meta">4 из 8 · Подтверждённые прогоны</span>
+        <span class="section-meta">6 ключевых кейсов · Синхронизировано из реестра</span>
       </div>
 
       <div class="project-list">
-        <article class="project-row">
+        <article class="project-row" data-slug="tempo-studio-suite">
           <div class="project-main">
             <div class="project-head">
-              <h3>invoice_1c_bridge</h3>
-              <span class="tag">FastAPI · Pydantic v2 · CommerceML 2.08</span>
+              <h3>Tempo Studio Suite</h3>
+              <span class="tag">TypeScript · React 19 · Node.js 22+ · Express</span>
             </div>
-            <p class="fact">Шлюз авторазбора B2B-заявок и счетов (XLSX, CSV, PDF, письма) через LLM с оффлайн-фолбэком в валидный XML для 1С.</p>
-            <p class="fact fact-muted">Контроль ИНН/БИН и арифметики строк, аудит SQLite, Telegram-сводки, Docker и 18 автотестов pytest.</p>
+            <p class="fact">Сквозной full-stack монорепозиторий из 5 автономных модулей на TypeScript, React, Node.js и встроенном node:sqlite WAL с покрытием 21 Playwright E2E и 6 Vitest unit-тестами.</p>
+            <p class="fact fact-muted">5 full-stack модулей в одном воспроизводимом монорепозитории без внешних СУБД</p>
           </div>
           <div class="project-link">
-            <a class="repo-link" href="https://github.com/owl-builds/invoice-1c-bridge" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a class="repo-link" href="https://github.com/owl-builds/tempo-studio-suite" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </div>
         </article>
 
-        <article class="project-row">
+        <article class="project-row" data-slug="feed-forge">
           <div class="project-main">
             <div class="project-head">
               <h3>FeedForge v2</h3>
-              <span class="tag">FastAPI · lxml · openpyxl</span>
+              <span class="tag">Python 3.11+ · FastAPI · lxml · openpyxl</span>
             </div>
-            <p class="fact">Очистка прайсов поставщиков (UTF-8 / CP1251, 4 валюты, битые фото) и генерация валидных фидов Avito XML v3 и Kaspi XML.</p>
-            <p class="fact fact-muted">Стресс-тест 5 000 строк: 7.7 с, 20.18 МБ RAM, 3 100 Avito / 3 550 Kaspi (0 ошибок XML), 19 тестов pytest.</p>
+            <p class="fact">Модульный сервис на Python и FastAPI для очистки прайсов поставщиков (XLSX/CSV) и генерации валидных фидов Avito XML v3 и Kaspi.kz XML с интерактивным QA-отчётом.</p>
+            <p class="fact fact-muted">5 000 строк обработано за 7.69 с при пике памяти 20.18 МБ (tracemalloc)</p>
           </div>
           <div class="project-link">
             <a class="repo-link" href="https://github.com/owl-builds/feed-forge" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </div>
         </article>
 
-        <article class="project-row">
+        <article class="project-row" data-slug="invoice-1c-bridge">
+          <div class="project-main">
+            <div class="project-head">
+              <h3>Invoice 1C Bridge</h3>
+              <span class="tag">Python 3.11+ · FastAPI · Pydantic v2 · CommerceML 2.08</span>
+            </div>
+            <p class="fact">Интеграционный FastAPI-шлюз авторазбора хаотичных B2B-заявок и счетов (XLSX, CSV, PDF, письма) через LLM с офлайн-фолбэком и строгим контрактом Pydantic v2 в CommerceML 2.08 для 1С.</p>
+            <p class="fact fact-muted">Поддержка 5 форматов входа: .xlsx, .xlsm, .csv, .pdf, .txt/.eml</p>
+          </div>
+          <div class="project-link">
+            <a class="repo-link" href="https://github.com/owl-builds/invoice-1c-bridge" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </article>
+
+        <article class="project-row" data-slug="content-forge">
           <div class="project-main">
             <div class="project-head">
               <h3>ContentForge</h3>
-              <span class="tag">FastAPI · SQLite WAL · FFmpeg · Whisper</span>
+              <span class="tag">Python 3.11+ · FastAPI · SQLite WAL · FFmpeg</span>
             </div>
-            <p class="fact">Локальный контент-завод из 66 модулей: поиск игровых инфоповодов, генерация сценариев, TTS, подбор 4K-сцен и сборка 9:16.</p>
-            <p class="fact fact-muted">Боевой прогон #103: ролик 29.7 с (Quality Gate PASS), 66/66 слов ASS по faster-whisper, 0 повторов сцен.</p>
+            <p class="fact">Локальный 66-модульный пайплайн автоматической сборки вертикальных AI-видео 9:16 и демо-шоурилов (FastAPI, SQLite WAL, FFmpeg, faster-whisper) с автоматическим Quality Gate.</p>
+            <p class="fact fact-muted">66 модулей + 9 таблиц SQLite WAL</p>
           </div>
           <div class="project-link">
             <span class="repo-private">Private / демо по запросу</span>
           </div>
         </article>
 
-        <article class="project-row">
+        <article class="project-row" data-slug="tourscout-v2">
           <div class="project-main">
             <div class="project-head">
               <h3>TourScout v2</h3>
-              <span class="tag">FastAPI · SSE · Groq Whisper</span>
+              <span class="tag">Python 3.11+ · FastAPI · SSE · Pydantic</span>
             </div>
-            <p class="fact">Подбор отелей и категорий номеров по сложным требованиям с 3-уровневыми фолбэками поиска и LLM и потоковым фактчекингом.</p>
-            <p class="fact fact-muted">Цепочки Serper -> Tavily -> DDG и Gemini -> AnyModel -> Groq, Semaphore(4), учёт квот и голосовой ввод.</p>
+            <p class="fact">Сервис умного подбора отелей и категорий номеров на FastAPI с 3-уровневыми фолбэками поиска и LLM, потоковым SSE-фактчекингом, учётом квот и голосовым вводом Groq Whisper.</p>
+            <p class="fact fact-muted">3-уровневый фолбэк поиска и 3-уровневый фолбэк LLM</p>
           </div>
           <div class="project-link">
             <a class="repo-link" href="https://github.com/owl-builds/tourscout-v2" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </article>
+
+        <article class="project-row" data-slug="keramika-todo-pwa">
+          <div class="project-main">
+            <div class="project-head">
+              <h3>To-Do PWA «Керамика»</h3>
+              <span class="tag">Vanilla JS (ES Modules) · HTML5 · CSS3 · Service Worker (PWA)</span>
+            </div>
+            <p class="fact">Автономное offline-first To-Do PWA на чистом Vanilla JS / HTML5 / CSS3 (98 КБ, 26.4 КБ gzip) в палитре «Керамика» с WCAG AA, процедурным Web Audio, 24 unit + 10 Playwright E2E тестами и GitHub Actions CI.</p>
+            <p class="fact fact-muted">Вес приложения: 98.0 КБ (26.4 КБ gzip) без сборщиков и CDN</p>
+          </div>
+          <div class="project-link">
+            <a class="repo-link" href="https://github.com/owl-builds/todo-app" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </div>
         </article>
       </div>
@@ -135,6 +163,11 @@
       </div>
 
       <div class="contact-list">
+        <div class="contact-row">
+          <span class="contact-label">LinkedIn</span>
+          <a class="contact-value" href="https://www.linkedin.com/in/owl-builds" target="_blank" rel="noopener noreferrer">linkedin.com/in/owl-builds</a>
+          <button class="copy-btn" type="button" data-copy="https://www.linkedin.com/in/owl-builds">Копировать</button>
+        </div>
         <div class="contact-row">
           <span class="contact-label">Telegram</span>
           <a class="contact-value" href="https://t.me/artemhlbk" target="_blank" rel="noopener noreferrer">@artemhlbk</a>
@@ -159,6 +192,7 @@
       <span>© 2026 owl-builds · Артём Ефименко</span>
       <div class="footer-links">
         <a href="./lab/">Интерактивная версия</a>
+        <a href="https://www.linkedin.com/in/owl-builds" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://t.me/artemhlbk" target="_blank" rel="noopener noreferrer">Telegram</a>
         <a href="https://github.com/owl-builds" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:efimenko2002@gmail.com">Email</a>
