@@ -1,23 +1,24 @@
 {
   "schema_version": "1.0.0",
   "owner": "owl-builds",
-  "source": "github_actions_cron",
+  "updated_at": "2026-12-12T22:55:15.273Z",
+  "source": "github_api_authenticated",
   "audit": {
     "leaks": 0,
     "errors": 0,
     "passed": true,
-    "checked_at": "2026-12-10T13:55:43.183Z"
+    "checked_at": "2026-12-10T13:58:25.314Z"
   },
   "summary": {
-    "public_repos": 6,
+    "public_repos": 7,
     "playwright": 31,
-    "unit": 30,
+    "unit": 135,
     "pytest": 37,
-    "tests_total": 98,
+    "tests_total": 203,
     "ci_enabled_repos": 2,
     "ci_passing_repos": 2,
     "ci_label": "CI: 2/2 passing",
-    "last_public_push_at": "2026-12-11T18:48:12Z"
+    "last_public_push_at": "2026-12-12T22:54:44Z"
   },
   "repos": [
     {
@@ -131,8 +132,28 @@
       "pushed_at": "2026-12-11T18:48:12Z",
       "ci_status": "passing",
       "ci_workflow": "pages build and deployment",
-      "ci_run_url": "https://github.com/owl-builds/owl-builds.github.io/actions/runs/48851300701",
-      "ci_updated_at": "2026-12-11T18:48:57Z"
+      "ci_run_url": "https://github.com/owl-builds/owl-builds.github.io/actions/runs/49004003228",
+      "ci_updated_at": "2026-12-12T17:29:30Z",
+      "pushed_at": "2026-12-12T17:28:55Z"
+    },
+    {
+      "slug": "deskcast",
+      "public_name": "DeskCast",
+      "repo": "deskcast",
+      "owner": "owl-builds",
+      "url": "https://github.com/owl-builds/deskcast",
+      "visibility": "public",
+      "tests": {
+        "playwright": 0,
+        "unit": 105,
+        "pytest": 0,
+        "total": 105
+      },
+      "ci_status": "no_ci",
+      "ci_workflow": null,
+      "ci_run_url": null,
+      "ci_updated_at": null,
+      "pushed_at": "2026-12-12T22:54:44Z"
     }
   ],
   "updated_at": "2026-12-12T17:28:54.636Z"
