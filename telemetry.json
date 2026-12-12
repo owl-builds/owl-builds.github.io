@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
   "owner": "owl-builds",
-  "updated_at": "2026-12-12T22:55:15.273Z",
+  "updated_at": "2026-12-12T23:06:12.134Z",
   "source": "github_api_authenticated",
   "audit": {
     "leaks": 0,
     "errors": 0,
     "passed": true,
-    "checked_at": "2026-12-10T13:58:25.314Z"
+    "checked_at": "2026-12-12T22:56:00.172Z"
   },
   "summary": {
     "public_repos": 7,
@@ -15,10 +15,10 @@
     "unit": 135,
     "pytest": 37,
     "tests_total": 203,
-    "ci_enabled_repos": 2,
-    "ci_passing_repos": 2,
-    "ci_label": "CI: 2/2 passing",
-    "last_public_push_at": "2026-12-12T22:54:44Z"
+    "ci_enabled_repos": 3,
+    "ci_passing_repos": 3,
+    "ci_label": "CI: 3/3 passing",
+    "last_public_push_at": "2026-12-12T23:05:33Z"
   },
   "repos": [
     {
@@ -34,11 +34,11 @@
         "pytest": 0,
         "total": 27
       },
-      "pushed_at": "2026-12-10T11:29:00Z",
       "ci_status": "no_ci",
       "ci_workflow": null,
       "ci_run_url": null,
-      "ci_updated_at": null
+      "ci_updated_at": null,
+      "pushed_at": "2026-12-10T11:29:00Z"
     },
     {
       "slug": "feed-forge",
@@ -53,11 +53,11 @@
         "pytest": 19,
         "total": 19
       },
-      "pushed_at": "2026-12-09T06:30:12Z",
       "ci_status": "no_ci",
       "ci_workflow": null,
       "ci_run_url": null,
-      "ci_updated_at": null
+      "ci_updated_at": null,
+      "pushed_at": "2026-12-09T06:30:12Z"
     },
     {
       "slug": "invoice-1c-bridge",
@@ -72,11 +72,11 @@
         "pytest": 18,
         "total": 18
       },
-      "pushed_at": "2026-12-09T06:29:24Z",
       "ci_status": "no_ci",
       "ci_workflow": null,
       "ci_run_url": null,
-      "ci_updated_at": null
+      "ci_updated_at": null,
+      "pushed_at": "2026-12-09T06:29:24Z"
     },
     {
       "slug": "tourscout-v2",
@@ -91,11 +91,11 @@
         "pytest": 0,
         "total": 0
       },
-      "pushed_at": "2026-12-09T06:29:51Z",
       "ci_status": "no_ci",
       "ci_workflow": null,
       "ci_run_url": null,
-      "ci_updated_at": null
+      "ci_updated_at": null,
+      "pushed_at": "2026-12-09T06:29:51Z"
     },
     {
       "slug": "keramika-todo-pwa",
@@ -110,11 +110,11 @@
         "pytest": 0,
         "total": 34
       },
-      "pushed_at": "2026-12-10T06:24:09Z",
       "ci_status": "passing",
       "ci_workflow": "CI Quality & E2E",
       "ci_run_url": "https://github.com/owl-builds/todo-app/actions/runs/48487054081",
-      "ci_updated_at": "2026-12-10T06:25:14Z"
+      "ci_updated_at": "2026-12-10T06:25:14Z",
+      "pushed_at": "2026-12-10T06:24:09Z"
     },
     {
       "slug": "owl-builds-site",
@@ -129,12 +129,11 @@
         "pytest": 0,
         "total": 0
       },
-      "pushed_at": "2026-12-11T18:48:12Z",
       "ci_status": "passing",
       "ci_workflow": "pages build and deployment",
-      "ci_run_url": "https://github.com/owl-builds/owl-builds.github.io/actions/runs/49004003228",
-      "ci_updated_at": "2026-12-12T17:29:30Z",
-      "pushed_at": "2026-12-12T17:28:55Z"
+      "ci_run_url": "https://github.com/owl-builds/owl-builds.github.io/actions/runs/49037254261",
+      "ci_updated_at": "2026-12-12T22:57:38Z",
+      "pushed_at": "2026-12-12T22:57:00Z"
     },
     {
       "slug": "deskcast",
@@ -149,12 +148,11 @@
         "pytest": 0,
         "total": 105
       },
-      "ci_status": "no_ci",
-      "ci_workflow": null,
-      "ci_run_url": null,
-      "ci_updated_at": null,
-      "pushed_at": "2026-12-12T22:54:44Z"
+      "ci_status": "passing",
+      "ci_workflow": "CI",
+      "ci_run_url": "https://github.com/owl-builds/deskcast/actions/runs/49037047893",
+      "ci_updated_at": "2026-12-12T22:55:43Z",
+      "pushed_at": "2026-12-12T23:05:33Z"
     }
-  ],
-  "updated_at": "2026-12-12T17:28:54.636Z"
+  ]
 }

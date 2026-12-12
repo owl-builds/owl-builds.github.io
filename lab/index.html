@@ -219,10 +219,10 @@
         <div class="filter-bar reveal" role="toolbar" aria-label="Фильтр проектов">
           <span class="filter-pill-bg" id="filter-pill-bg" aria-hidden="true"></span>
           <button class="filter-btn is-active" type="button" data-filter="all">
-            Все <span class="count" id="count-all">8</span>
+            Все <span class="count" id="count-all">11</span>
           </button>
           <button class="filter-btn" type="button" data-filter="automation">
-            Автоматизация <span class="count" id="count-automation">7</span>
+            Автоматизация <span class="count" id="count-automation">10</span>
           </button>
           <button class="filter-btn" type="button" data-filter="python">
             Python <span class="count" id="count-python">8</span>
@@ -233,7 +233,6 @@
         </div>
 
         <div class="projects-grid" id="projects-grid">
-          <!-- 4 главных проекта -->
           <article class="project-card project-card--featured spotlight-card reveal" data-id="invoice_1c_bridge" data-categories="automation python ai-video">
             <span class="border-beam" aria-hidden="true"></span>
             <span class="card-glare" aria-hidden="true"></span>
@@ -413,7 +412,6 @@
             </div>
           </article>
 
-          <!-- 4 компактных проекта -->
           <article class="project-card project-card--compact spotlight-card reveal" data-id="netfix" data-categories="python automation">
             <div class="card-top">
               <span class="badge badge-ready">Windows GUI .exe</span>
@@ -530,6 +528,66 @@
             <div class="card-footer">
               <button class="card-btn" type="button" data-open-modal="fragcut">Детали</button>
               <span class="repo-badge-private">Private repo / Демо по запросу</span>
+            </div>
+          </article>
+
+          <article class="project-card project-card--compact spotlight-card reveal" data-slug="tempo-studio-suite" data-categories="automation">
+            <div class="card-top">
+              <span class="badge badge-ready">Public Repo</span>
+              <span class="mono-dim">TypeScript · React 19</span>
+            </div>
+            <h3>Tempo Studio Suite</h3>
+            <p class="card-summary">Сквозной full-stack монорепозиторий из 5 автономных модулей на TypeScript, React, Node.js и встроенном node:sqlite WAL с покрытием 21 Playwright E2E и 6 Vitest unit-тестами.</p>
+            <ul class="card-metrics">
+              <li>5 full-stack модулей в одном воспроизводимом монорепозитории без внешних СУБД</li>
+              <li>27 автотестов (21 Playwright E2E + 6 Vitest Unit) с проверкой SQLite и бинарных PDF/PNG/ZIP</li>
+            </ul>
+            <div class="card-tags">
+              <span>TypeScript</span><span>React 19</span><span>Node.js 22+</span><span>Express</span>
+            </div>
+            <div class="card-footer">
+              <a class="repo-btn" href="https://owl-builds.github.io/lab/" target="_blank" rel="noopener noreferrer">Релиз ↗</a>
+              <a class="repo-btn" href="https://github.com/owl-builds/tempo-studio-suite" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card project-card--compact spotlight-card reveal" data-slug="keramika-todo-pwa" data-categories="automation">
+            <div class="card-top">
+              <span class="badge badge-ready">Public Repo</span>
+              <span class="mono-dim">Vanilla JS (ES Modules) · HTML5</span>
+            </div>
+            <h3>To-Do PWA «Керамика»</h3>
+            <p class="card-summary">Автономное offline-first To-Do PWA на чистом Vanilla JS / HTML5 / CSS3 (98 КБ, 26.4 КБ gzip) в палитре «Керамика» с WCAG AA, процедурным Web Audio, 24 unit + 10 Playwright E2E тестами и GitHub Actions CI.</p>
+            <ul class="card-metrics">
+              <li>Вес приложения: 98.0 КБ (26.4 КБ gzip) без сборщиков и CDN</li>
+              <li>34 автотеста (24 unit + 10 Playwright E2E) в GitHub Actions CI</li>
+            </ul>
+            <div class="card-tags">
+              <span>Vanilla JS (ES Modules)</span><span>HTML5</span><span>CSS3</span><span>Service Worker (PWA)</span>
+            </div>
+            <div class="card-footer">
+              <a class="repo-btn" href="https://owl-builds.github.io/todo-app/" target="_blank" rel="noopener noreferrer">Релиз ↗</a>
+              <a class="repo-btn" href="https://github.com/owl-builds/todo-app" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card project-card--compact spotlight-card reveal" data-slug="deskcast" data-categories="automation">
+            <div class="card-top">
+              <span class="badge badge-ready">Public Repo</span>
+              <span class="mono-dim">C# · .NET 8</span>
+            </div>
+            <h3>DeskCast</h3>
+            <p class="card-summary">Нативная desktop-утилита для Windows 10/11 (x64) на .NET 8 / WPF-UI: пресеты раскладок окон, Smart Snap (включая вертикальные трети), кнопка переноса окна в заголовке и переключение аудиовыхода через Core Audio COM; 105/105 xUnit-тестов, однофайловый .exe (~6 MB).</p>
+            <ul class="card-metrics">
+              <li>105/105 xUnit-тестов (DWM-компенсация, Smart Snap, адаптация мониторов, миникарта, сериализация, XAML-иконки)</li>
+              <li>Однофайловый релиз DeskCast-v1.0.0-win-x64.exe (~6 MB) без инсталлятора и DLL-инъекций</li>
+            </ul>
+            <div class="card-tags">
+              <span>C#</span><span>.NET 8</span><span>WPF</span><span>WPF-UI</span>
+            </div>
+            <div class="card-footer">
+              <a class="repo-btn" href="https://github.com/owl-builds/deskcast/releases/latest" target="_blank" rel="noopener noreferrer">Релиз ↗</a>
+              <a class="repo-btn" href="https://github.com/owl-builds/deskcast" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
           </article>
         </div>
