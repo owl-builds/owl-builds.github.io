@@ -80,25 +80,6 @@
       ],
       stack: ["Python", "FastAPI", "Uvicorn", "SSE", "Serper/Tavily/DDG", "Gemini/Groq", "Pydantic", "Vanilla JS"]
     },
-    netfix: {
-      status: "Windows GUI .exe",
-      statusClass: "badge-ready",
-      scale: "35 файлов / ~6 700 строк",
-      title: "NetFix",
-      subtitle: "Диагностика сети и управление стратегиями обхода DPI на Windows",
-      repoUrl: null,
-      repoLabel: "Private repo / Демо по запросу",
-      problem:
-        "Ручной запуск консольных скриптов неудобен, не диагностирует реальный сбой (подмена DNS, включённый VPN, блокировка UDP) и даёт ложный сигнал успеха при провайдерских заглушках.",
-      solution:
-        "Собран GUI-клиент на CustomTkinter с 3 экранами без мерцания, модулем прямого тестирования HTTP/HTTPS без системного прокси, реальным обменом UDP STUN-пакетами для голоса Discord, проверкой 15 AWS-серверов R6S, детектором VPN/прокси и автоподбором из 21 стратегии (включая гибридный режим --new).",
-      results: [
-        "Исключены ложные срабатывания: валидируется статус-код, минимальный размер ответа и финальный домен после редиректов.",
-        "Устойчивый жизненный цикл winws.exe: UAC-запуск, SingleInstance Mutex, контроль poll() через 2.5с, системный трей и автозапуск через schtasks.",
-        "Упакован в переносимый .exe через PyInstaller (netfix.spec)."
-      ],
-      stack: ["Python", "CustomTkinter", "WinDivert", "winws.exe", "UDP STUN", "psutil", "pystray", "PyInstaller"]
-    },
     medauto: {
       status: "Внедрено в работу",
       statusClass: "badge-ready",
