@@ -17,7 +17,7 @@
     "ci_enabled_repos": 3,
     "ci_passing_repos": 3,
     "ci_label": "CI: 3/3 passing",
-    "last_public_push_at": "2026-12-19T08:44:40Z"
+    "last_public_push_at": "2026-12-20T08:49:47Z"
   },
   "repos": [
     {
@@ -128,11 +128,11 @@
         "pytest": 0,
         "total": 0
       },
-      "pushed_at": "2026-12-19T08:44:40Z",
+      "pushed_at": "2026-12-20T08:49:47Z",
       "ci_status": "passing",
       "ci_workflow": "pages build and deployment",
-      "ci_run_url": "https://github.com/owl-builds/owl-builds.github.io/actions/runs/50466847130",
-      "ci_updated_at": "2026-12-19T08:45:27Z"
+      "ci_run_url": "https://github.com/owl-builds/owl-builds.github.io/actions/runs/50603946384",
+      "ci_updated_at": "2026-12-20T08:50:33Z"
     },
     {
       "slug": "deskcast",
@@ -154,5 +154,5 @@
       "ci_updated_at": "2026-12-13T08:18:23Z"
     }
   ],
-  "updated_at": "2026-12-20T08:49:46.917Z"
+  "updated_at": "2026-12-21T09:51:26.208Z"
 }
